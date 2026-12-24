@@ -1,0 +1,898 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A proposed proof of the Stone-Weierstrass theorem for separable C*-subalgebras separating pure states},pdfauthor={Fırat Mıhcı},pdfsubject={Operator algebras}}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.25em}
+\setlist{itemsep=1pt,topsep=3pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Cdd}{C^{**}}
+\newcommand{\Ddd}{D^{**}}
+\newcommand{\omax}{\otimes_{\max}}
+\newcommand{\wh}{\widehat}
+\newcommand{\wt}{\widetilde}
+\newcommand{\I}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{inputthm}[theorem]{Input}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{notation}[theorem]{Notation}
+
+\title{\vspace{-1.2cm}\Large\bfseries A proposed proof of the Stone--Weierstrass theorem\\for separable C$^*$-subalgebras that separate pure states}
+\author{F{\i}rat M{\i}hc{\i}\\[3pt]\normalsize Mihci AI Studios LLC}
+\date{25 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\begin{minipage}{0.93\textwidth}
+\textbf{Status and AI disclosure.} This is a preprint that has not been refereed. F{\i}rat M{\i}hc{\i} directed the project and takes responsibility for the text. The argument below was produced by AI systems: it was developed by OpenAI's GPT-6.3 Astra and audited by Anthropic's Claude, which also wrote this manuscript. \textbf{No human expert has checked it.} The audits found no fatal error, but an audit by an AI system is not a verification. The statement was regarded as open in the refereed literature known to us, and an unrefereed preprint of T.~Zhang~\cite{zhang}, posted before this text was written, claims a more general theorem. For nonseparable $B$ the statement is false in general by a recent unrefereed preprint of M.~Kennedy~\cite{kennedy}. We make no claim of priority. Comments on errors, however small, are very welcome.
+\end{minipage}}
+\end{center}
+
+\begin{abstract}
+We present a proposed proof of the following statement. Let $B$ be a separable unital C$^*$-subalgebra of a unital C$^*$-algebra $A$, with the same unit, and suppose that $B$ separates the pure states of $A$. Then $B=A$. No nuclearity is assumed and $A$ may be nonseparable. A short reduction gives the same conclusion when $B$ separates $P(A)\cup\{0\}$, with or without units. The proof constructs, for each central atom $r$ of $B^{**}$ with $rB^{**}$ a factor, a completely positive retraction onto $rB^{**}$. The new step is that separation forces, for every normal positive functional $\gamma\ne0$ on a type II or III factor $rB^{**}$, the closed convex hull of the vectors $\sqrt\alpha$ (with $\alpha$ running over the normal extensions of $\gamma$) to stay away from $0$ in Haagerup's $L^2$-space. This is shown with a finite decomposition principle for states, a partition theorem of Popa and a Baire category argument. The vector of minimal norm in that convex set is then used to extend semifinite conditional expectations and, for type III$_1$ factors, to build a bimodule map between standard forms by means of the Connes--St{\o}rmer theorem and an estimate on the modular group. The proof does not use the factor-state theorem of Longo and Popa or the solution of the bicentralizer problem.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+For a C$^*$-algebra $A$ let $P(A)$ be its set of pure states. A subset $B\subseteq A$ \emph{separates} a set $\Sigma$ of functionals on $A$ if for any two distinct $\varphi,\psi\in\Sigma$ there is $b\in B$ with $\varphi(b)\neq\psi(b)$. Kaplansky~\cite{kap} asked whether a C$^*$-subalgebra $B\subseteq A$ that separates $P(A)\cup\{0\}$ must be equal to $A$. For commutative $A$ this is the Stone--Weierstrass theorem.
+
+\begin{theorem}\label{thm:main}
+Let $A$ be a unital C$^*$-algebra and let $B\subseteq A$ be a separable C$^*$-subalgebra with $1_A\in B$. If $B$ separates $P(A)$, then $B=A$.
+\end{theorem}
+
+\begin{corollary}\label{cor:zero}
+Let $A$ be any C$^*$-algebra, unital or not, and let $B\subseteq A$ be a separable C$^*$-subalgebra that separates $P(A)\cup\{0\}$. Then $B=A$.
+\end{corollary}
+
+The published results on which the proof depends are listed in Section~\ref{sec:inputs}. We have not re-proved them.
+
+\paragraph{Idea of the proof.} One first reduces to a separable pair $C\subseteq D$. Separation has two elementary consequences: pure states of $D$ restrict to pure states of $C$, and pure states of $C$ have only one state extension. Integrating over $P(D)$, one obtains a \emph{finite return principle} (Lemma~\ref{lem:return}): each state $\alpha$ of $D$ can be approximated by $\sum_j\beta_j$, where the $\beta_j$ are \emph{arbitrary} positive extensions of the pieces $\gamma_j$ of a suitable finite decomposition of $\alpha|_C$. This principle immediately shows that a unital completely positive map $D\to\Cdd$ fixing $C$ forces $C=D$ (Lemma~\ref{lem:fix}). Such a map exists globally if it exists at each factor summand $P=r\Cdd$ (Lemma~\ref{lem:local}).
+
+For a type II or III summand $P$, put $N=r\Ddd r$. For $\gamma\in P_*^+$ let $\zeta_\gamma$ be the vector of minimal norm in the closed convex hull of $\{\sqrt\alpha:\alpha\in N_*^+,\ \alpha|_P=\gamma\}$ in $L^2(N)$. If $\zeta_\gamma=0$ for some $\gamma\ne0$, there are extensions of $\gamma$ that are nearly disjoint from any finite list of functionals. Gluing them along partitions supplied by Popa's theorem, and returning to a prescribed open set by the finite return principle, one obtains by Baire's theorem an extension $\alpha$ for which every $\lambda\le\alpha$ restricts to a multiple of $\gamma$. Choquet's theorem then gives a pure state of $D$ restricting to the non-pure state $\gamma$, a contradiction. So $\zeta_\gamma\neq0$ (Theorem~\ref{thm:pos}). The map $\gamma\mapsto\zeta_\gamma$ is unitarily covariant, and this turns it into a tool for constructing invariant extensions, conditional expectations (types II and III$_\lambda$, $0\le\lambda<1$) and, for type III$_1$, an $L^2(P)\to L^2(N)$ bimodule isometry.
+
+\paragraph{What seems to be new in the method.} To our knowledge the following points are not in the literature we consulted: the use of the minimal vector $\zeta_\gamma$ of the extension set as a covariant invariant of an inclusion; its strict positivity under pure-state separation (Section~\ref{sec:pos}); and the displacement and modular estimates that make $\sqrt\varphi\mapsto\zeta_\varphi$ a bimodule map in the type III$_1$ case (Sections~\ref{sec:disp} and~\ref{sec:mod}). We have not made an exhaustive search and claim no priority. The use of Popa's flatness theorem together with Baire's theorem on a space of extensions, and the treatment of types II and III$_\lambda$ by invariant extensions, discrete decomposition and Fej\'er means, also occur, in a different form, in \cite{zhang} (see below).
+
+\paragraph{Related work.} The following cases of Kaplansky's question are known. We state them as they are summarized in \cite[Table~1]{zhang}; we have not re-read all the original articles. Kaplansky~\cite{kap} treated the case in which $A$ or $B$ is of type I. Glimm~\cite{glimm} proved $B=A$ when $1_A\in B$ and $B$ separates the weak$^*$ closure of $P(A)$. Akemann~\cite{akemann} treated $1_A\in B$ when there is a projection of norm one from $A$ onto $B$. Sakai~\cite{sakai} treated separable $A$ with $1_A\in B$ when there is a completely positive map $A\to B^{**}$ that fixes $B$. Bunce~\cite{bunce} treated $1_A\in B$ when there is a sequence of norm-one linear maps $A\to B$ converging weakly to the identity on $B$, and hence the case of separable nuclear $B$. Anderson and Bunce~\cite{ab} obtained further results for separable $A$. For separable $A$ with $1_A\in B$, the version in which $B$ separates all \emph{factor states} of $A$ was proved by Longo~\cite{longo} and Popa~\cite{popa84}. Older claims in arXiv:1111.2980 and arXiv:1212.6192 have been withdrawn by their authors.
+
+\paragraph{Comparison with Zhang's preprint.} T.~Zhang's preprint~\cite{zhang} (Hexagon 2611.01252, version~1, 28 November 2026, 22 pages, unrefereed) states that $B=A$ whenever $B$ separates $P(A)\cup\{0\}$ and $B$ \emph{or the quotient Banach space $A/B$} is separable. This contains Theorem~\ref{thm:main} and Corollary~\ref{cor:zero}, and it is more general, since $A/B$ can be separable when $B$ is not. We have read the preprint for the purpose of comparison but have not verified it. The present text was written after it was posted, and those who ran the project knew of its existence, so we do not claim independence. The proof below does not use any statement of \cite{zhang}. As far as we can tell the two arguments differ as follows.
+\begin{itemize}
+\item \emph{Starting point.} \cite{zhang} argues by contradiction. It starts from the theorem of Longo and Popa, and uses results of Anderson and Bunce and Sakai's uniqueness theorem to obtain a proper inclusion $P=B^{**}c\subsetneq A^{**}c=L$ with $c$ central in $A^{**}$. We use none of these three results. We treat every factor summand $r\Cdd$, work in the corner $r\Ddd r$ without knowing that $r$ is central in $\Ddd$, and prove equality at the end from a global fixing map and the finite return principle.
+\item \emph{Case division.} \cite{zhang} distinguishes whether the centre of $L$ is finite dimensional. In the infinite-dimensional case, disjoint central summands of $L$ provide the disjoint pieces needed in the density step of the Baire argument. In our argument the hypothesis $\zeta_\gamma=0$ plays that role, and there is no discussion of the centre of $N$.
+\item \emph{Object of the Baire argument.} \cite{zhang} uses the Polish space of representations on a fixed amplified Hilbert space and reaches an irreducible representation of $A$ with reducible restriction. We use the compact space of extensions of one state and end with Choquet's theorem.
+\item \emph{Type III$_1$.} \cite{zhang} shows, with the Connes--St{\o}rmer theorem, that a proper inclusion makes the set of normal extensions of every normal state have diameter $2$, and combines this with a maximal abelian subalgebra with expectation in the commutant. The existence of the latter for every type III$_1$ factor with separable predual rests on the solution of the bicentralizer problem in the recent preprint \cite{hm}. We use the Connes--St{\o}rmer theorem but not the bicentralizer problem. Instead we prove a displacement estimate for $\zeta_\gamma$ and an estimate for the modular group.
+\item \emph{Common features.} Both proofs use Popa's flatness theorem \cite{popa21} with Baire's theorem; both use invariant extensions, Connes' discrete decomposition and Fej\'er means for types II and III$_\lambda$, $\lambda<1$; both use the reduction to $C^*(B,a)$.
+\end{itemize}
+
+\paragraph{Organization.} Section~\ref{sec:prelim} fixes notation and lists the external theorems. Section~\ref{sec:sep} contains the consequences of separation. Section~\ref{sec:local} reduces the problem to factor summands. Section~\ref{sec:minimal} introduces $\zeta_\gamma$, and Section~\ref{sec:pos} proves $\zeta_\gamma\ne0$. Types II and III$_\lambda$ with $\lambda<1$ are treated in Section~\ref{sec:semifinite}, type III$_1$ in Sections~\ref{sec:disp} and~\ref{sec:mod}. Section~\ref{sec:end} concludes. Section~\ref{sec:audit} records where separation and separability are used, what remains open, and which references were checked.
+
+\section{Notation, conventions and external theorems}\label{sec:prelim}
+
+\subsection{Conventions}\label{sec:conv}
+Inner products are linear in the first variable. For a unital C$^*$-algebra $D$, $S(D)$ is the state space with the weak$^*$ topology. UCP means unital completely positive. If $\alpha\in S(D)$, its GNS representation is $(\pi_\alpha,H_\alpha,\eta_\alpha)$. ``Factor type'' refers to the usual types I, II$_1$, II$_\infty$, III. A factor is \emph{continuous} if it is of type II or III. If $M$ is a von Neumann algebra, $M_*^+$ is the set of normal positive functionals, $s(\alpha)$ is the support projection of $\alpha\in M_*^+$, and $\cU(M)$ is the unitary group. For a functional $\alpha$ on $M$ and $x,y\in M$ we write
+\[
+(x\alpha y)(z)=\alpha(yzx)\qquad(z\in M).
+\]
+For a vector $w$ in a left $M$-module, $\omega_w(x)=\ip{xw}{w}$.
+
+\paragraph{Biduals.} Let $C\subseteq D$ be unital C$^*$-algebras with the same unit. Since every functional on $C$ extends to $D$, the ultraweak closure of $C$ in $\Ddd$ is canonically $\Cdd$, and we regard $\Cdd\subseteq\Ddd$. Every representation $\pi$ of $D$ has a unique normal extension $\bar\pi$ to $\Ddd$, with $\bar\pi(\Ddd)=\pi(D)''$, and every positive functional on $D$ extends uniquely to a normal positive functional on $\Ddd$ with the same norm, denoted by the same letter. A contraction (or any bounded operator) $T$ with $T\pi_1(d)=\pi_2(d)T$ for $d\in D$ satisfies $T\bar\pi_1(x)=\bar\pi_2(x)T$ for $x\in\Ddd$, by ultraweak continuity of both sides against vector functionals.
+
+A \emph{factor atom} of $\Cdd$ is a nonzero central projection $r$ of $\Cdd$ such that $r\Cdd$ is a factor. If $\pi$ is a representation of $C$ for which $\pi(C)''$ is a factor, then the kernel of $\bar\pi:\Cdd\to\pi(C)''$ is $(1-r)\Cdd$ for a central projection $r$, and $r$ is a factor atom with $r\Cdd\cong\pi(C)''$ via $\bar\pi$.
+
+\subsection{Haagerup's \texorpdfstring{$L^1$ and $L^2$}{L1 and L2} spaces}\label{sec:Lp}
+Let $M$ be an arbitrary von Neumann algebra; no $\sigma$-finiteness is assumed. Let $\mathcal R=M\rtimes_{\sigma^{\varphi_0}}\R$ be its continuous core with respect to a faithful normal semifinite weight $\varphi_0$, with dual action $(\theta_s)_{s\in\R}$ and canonical trace $\tau$ satisfying $\tau\circ\theta_s=\e^{-s}\tau$, and let $\wt{\mathcal R}$ be the $*$-algebra of $\tau$-measurable operators, with strong sum and strong product. Then
+\[
+L^p(M)=\{a\in\wt{\mathcal R}:\theta_s(a)=\e^{-s/p}a\ (s\in\R)\}\ (p=1,2),\quad M=\{a\in\wt{\mathcal R}:\theta_s(a)=a\ (s\in\R)\}.
+\]
+All products below are products in $\wt{\mathcal R}$, so they are associative and distributive. We use the following facts, all contained in \cite{haag79} and \cite[Sections 3 and 11]{hiai}.
+\begin{enumerate}[label=(H\arabic*)]
+\item\label{H1} There is a linear bijection $\alpha\mapsto h_\alpha$ from $M_*$ onto $L^1(M)$ with $h_{x\alpha y}=xh_\alpha y$, and $\alpha\ge0$ if and only if $h_\alpha\ge0$. With $\Tr(h_\alpha)=\alpha(1)$ and $\norm{h_\alpha}_1=\norm\alpha$ we have $\Tr(xh_\alpha)=\Tr(h_\alpha x)=\alpha(x)$.
+\item\label{H2} If $v,w\in L^2(M)$ then $vw\in L^1(M)$ and $\Tr(vw)=\Tr(wv)$. $L^2(M)$ is a Hilbert space with $\ip vw=\Tr(w^*v)$, and $\norm{xvy}_2\le\norm x\norm v_2\norm y$ for $x,y\in M$.
+\item\label{H3} Left and right multiplication give a normal faithful representation and a normal faithful antirepresentation of $M$ on $L^2(M)$, whose ranges are each other's commutants. With $Jv=v^*$ and the cone $L^2(M)_+$ of positive elements this is a standard form of $M$. The cone is closed, convex and self-dual: $v\in L^2(M)_+$ if and only if $\ip vw\ge0$ for all $w\in L^2(M)_+$.
+\item\label{H4} For $\alpha\in M_*^+$ put $\sqrt\alpha=h_\alpha^{1/2}\in L^2(M)_+$. It is the unique vector in $L^2(M)_+$ with $\omega_{\sqrt\alpha}=\alpha$, and
+\begin{equation}\label{eq:PS}
+\norm{\sqrt\alpha-\sqrt\beta}_2^2\le\norm{\alpha-\beta}\qquad(\alpha,\beta\in M_*^+).
+\end{equation}
+\end{enumerate}
+For self-adjoint $v,w$ in $L^1(M)$ or $L^2(M)$, $v\le w$ means that $w-v$ is positive. For $w\in L^2(M)$ the functional $\omega_w$ has density $ww^*$. In particular, for $w\in L^2(M)_+$ and $\alpha\in M_*^+$,
+\begin{equation}\label{eq:rootrule}
+w^2=h_\alpha\ \Longrightarrow\ w=\sqrt\alpha .
+\end{equation}
+We also use the elementary estimate, valid for vectors $a,b$ in any normal representation,
+\begin{equation}\label{eq:vec}
+\norm{\omega_a-\omega_b}\le(\norm a+\norm b)\norm{a-b}.
+\end{equation}
+
+\subsection{External theorems}\label{sec:inputs}
+Besides standard facts of the theory of C$^*$- and von Neumann algebras, found in \cite{takI,takII}, we use the following results. The proofs were not re-checked. In particular the proofs of Inputs~\ref{in:connes}, \ref{in:cs} and~\ref{in:popa} were not checked.
+
+\begin{inputthm}[Choquet, metrizable case; {\cite[Section 3]{phelps}}]\label{in:choquet}
+Let $D$ be a separable unital C$^*$-algebra. Then $S(D)$ is compact and metrizable, $P(D)$ is a $G_\delta$ subset of $S(D)$, and for each $\alpha\in S(D)$ there is a Borel probability measure $\mu$ on $P(D)$ with $\alpha(d)=\int_{P(D)}\psi(d)\dd\mu(\psi)$ for all $d\in D$.
+\end{inputthm}
+
+\begin{inputthm}[Stinespring, Arveson {\cite{arveson}}]\label{in:arv}
+Every UCP map $T:D\to\BB(H)$ has the form $T(d)=V^*\sigma(d)V$ with a representation $\sigma$ on a Hilbert space $K$ and an isometry $V:H\to K$ such that $\sigma(D)VH$ is total in $K$. If $E_0\subseteq E$ are unital C$^*$-algebras with the same unit, every UCP map $E_0\to\BB(H)$ extends to a UCP map $E\to\BB(H)$.
+\end{inputthm}
+
+\begin{inputthm}[Choi; see {\cite[Section 1.5]{bo}}]\label{in:choi}
+Let $\Phi:E\to F$ be a UCP map between unital C$^*$-algebras and let $v\in E$ be a unitary such that $\Phi(v)$ is unitary. Then $\Phi(xv)=\Phi(x)\Phi(v)$ and $\Phi(vx)=\Phi(v)\Phi(x)$ for all $x\in E$.
+\end{inputthm}
+
+\begin{inputthm}[Haagerup \cite{haag75,haag79}; {\cite[Theorems 3.12, 11.5, 11.22, 11.25, 11.30]{hiai}}]\label{in:haag}
+The statements \ref{H1}--\ref{H4} hold for every von Neumann algebra.
+\end{inputthm}
+
+\begin{inputthm}[Connes {\cite[Th\'eor\`emes 4.4.1(b), 5.3.1]{connes}}; {\cite[Theorems 10.19, 10.20]{hiai}}]\label{in:connes}
+Each type III factor with separable predual is of type III$_\lambda$ for exactly one $\lambda\in[0,1]$. If $P$ is such a factor of type III$_\lambda$ with $0\le\lambda<1$, then $P\cong T\rtimes_\theta\Z$ for some semifinite von Neumann algebra $T$ (of type II$_\infty$) and some automorphism $\theta$ of $T$. For $\lambda=0$ the centre of $T$ is diffuse.
+\end{inputthm}
+
+\begin{inputthm}[Connes--St{\o}rmer {\cite{cs}}]\label{in:cs}
+Let $P$ be a factor of type III$_1$ with separable predual. For all faithful normal states $\varphi,\psi$ of $P$ and all $\eps>0$ there is $u\in\cU(P)$ with $\norm{u\varphi u^*-\psi}<\eps$.
+\end{inputthm}
+This formulation is recorded, with reference to \cite{cs}, in \cite[Introduction]{kos} and \cite[Theorem 4.17]{ah}.
+
+\begin{inputthm}[Popa {\cite[Lemma 5.4 and Theorem 5.5(1$^\circ$)]{popa21}}]\label{in:popa}
+Let $R$ be a continuous factor with separable predual, let $g_1,\dots,g_m\in R_*$ satisfy $g_k(1)=0$, and let $\delta>0$. Then there is a finite family of mutually orthogonal projections $p_1,\dots,p_q\in R$ with $\sum_ip_i=1$ and
+\[
+\Bigl\lVert\sum_{i=1}^qp_ig_kp_i\Bigr\rVert<\delta\qquad(1\le k\le m).
+\]
+\end{inputthm}
+Indeed, \cite[Theorem 5.5(1$^\circ$)]{popa21} says that every maximal abelian subalgebra of $R$ is flat, and \cite[Lemma 5.4, $2^\circ\Rightarrow3^\circ$]{popa21} translates this into the statement above (with, in addition, equivalent projections, which we do not need). The item numbers are those of arXiv:1910.06923v3.
+
+\section{Consequences of separation}\label{sec:sep}
+
+\begin{notation}\label{not:pair}
+A \emph{separating pair} is a pair $C\subseteq D$ of separable unital C$^*$-algebras with the same unit such that $C$ separates $P(D)$.
+\end{notation}
+
+\begin{lemma}\label{lem:pure}
+Let $C\subseteq D$ be a separating pair.
+\begin{enumerate}[label=(\alph*)]
+\item If $\pi$ is an irreducible representation of $D$, then $\pi|_C$ is irreducible. If $\psi\in P(D)$, then $\psi|_C\in P(C)$.
+\item Every pure state of $C$ has exactly one extension to a state of $D$.
+\item If $\psi\in P(D)$ and $U$ is an open neighbourhood of $\psi$ in $S(D)$, there is an open neighbourhood $V$ of $\psi|_C$ in $S(C)$ such that every $\alpha\in S(D)$ with $\alpha|_C\in V$ belongs to $U$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Suppose $\pi(C)'$ contains a projection $e\ne0,1$, and choose unit vectors $\xi\in eH$, $\eta\in(1-e)H$. For $c\in C$ we have $\ip{\pi(c)\xi}{\eta}=0=\ip{\pi(c)\eta}{\xi}$, so the unit vectors $(\xi\pm\eta)/\sqrt2$ define the same state on $C$, namely $\frac12(\omega_\xi+\omega_\eta)$. They are orthogonal, so their vector states on $\BB(H)$ differ, and by weak density of $\pi(D)$ they induce different states on $D$. These are pure because $\pi$ is irreducible. This contradicts separation. The second statement follows, since the GNS vector of $\psi$ is a unit vector for the irreducible representation $\pi_\psi|_C$.
+
+(b) Let $\chi\in P(C)$. The set $F_\chi$ of state extensions of $\chi$ to $D$ is nonempty, convex and compact, and it is a face of $S(D)$, because $\chi$ is extreme. Hence its extreme points are pure states of $D$. They all restrict to $\chi$, so by separation there is only one, and $F_\chi$ is a point by the Krein--Milman theorem.
+
+(c) Let $\varrho:S(D)\to S(C)$ be the restriction map. It is continuous, so $\varrho(S(D)\setminus U)$ is compact. By (a) and (b) it does not contain $\psi|_C$. Let $V$ be its complement.
+\end{proof}
+
+\begin{lemma}[finite return]\label{lem:return}
+Let $C\subseteq D$ be a separating pair, let $\alpha\in S(D)$ and let $O$ be an open neighbourhood of $\alpha$ in $S(D)$. There are finitely many nonzero $\gamma_1,\dots,\gamma_m\in C^*_+$ with $\sum_j\gamma_j=\alpha|_C$ such that for \emph{every} choice of positive functionals $\beta_j\in D^*_+$ with $\beta_j|_C=\gamma_j$ we have
+\[
+\sum_{j=1}^m\beta_j\in O .
+\]
+\end{lemma}
+\begin{proof}
+Choose self-adjoint contractions $d_1,\dots,d_n\in D$ and $\eps\in(0,1)$ such that every state $\beta$ with $\abs{\beta(d_l)-\alpha(d_l)}<\eps$ for all $l$ lies in $O$. Let $\mu$ be a probability measure on $P(D)$ representing $\alpha$ (Input~\ref{in:choquet}).
+
+For $\psi\in P(D)$, Lemma~\ref{lem:pure}(c) gives an open neighbourhood $V'_\psi$ of $\psi|_C$ in $S(C)$ such that every $\beta\in S(D)$ with $\beta|_C\in V'_\psi$ satisfies $\abs{\beta(d_l)-\psi(d_l)}<\eps/4$ for all $l$. Since $S(C)$ is a compact convex subset of a locally convex space, there is a convex relatively open neighbourhood $V_\psi$ of $\psi|_C$ with $\overline{V_\psi}\subseteq V'_\psi$. The sets $W_\psi=\{\varphi\in P(D):\varphi|_C\in V_\psi\}$ are open and cover the second countable space $P(D)$. Choose a countable subcover $W_{\psi_1},W_{\psi_2},\dots$ and a Borel partition $E_1,E_2,\dots$ of $P(D)$ with $E_k\subseteq W_{\psi_k}$, and then $K$ with $\mu(E_1\cup\dots\cup E_K)>1-\eps/8$. Put $E_0=P(D)\setminus(E_1\cup\dots\cup E_K)$ and, for $0\le k\le K$ with $\mu(E_k)>0$,
+\[
+\alpha_k=\int_{E_k}\varphi\dd\mu(\varphi)\in D^*_+,\qquad \gamma_k=\alpha_k|_C .
+\]
+Then $\sum_k\gamma_k=\alpha|_C$. Let $\beta_k\in D_+^*$ extend $\gamma_k$; then $\norm{\beta_k}=\beta_k(1)=\gamma_k(1)=\mu(E_k)$ and $\sum_k\beta_k$ is a state.
+
+Let $1\le k\le K$ with $\mu(E_k)>0$. The state $\gamma_k/\mu(E_k)$ is the barycentre of a probability measure on $V_{\psi_k}$, hence it lies in the closed convex set $\overline{V_{\psi_k}}\subseteq V'_{\psi_k}$. Both $\alpha_k/\mu(E_k)$ and $\beta_k/\mu(E_k)$ are states extending it. So on each $d_l$ both are within $\eps/4$ of $\psi_k(d_l)$, and $\abs{\beta_k(d_l)-\alpha_k(d_l)}\le\frac\eps2\mu(E_k)$. For $k=0$ we use $\abs{\beta_0(d_l)-\alpha_0(d_l)}\le2\mu(E_0)\le\eps/4$. Summing up, $\abs{\sum_k\beta_k(d_l)-\alpha(d_l)}\le3\eps/4<\eps$ for all $l$.
+\end{proof}
+
+\begin{lemma}\label{lem:fix}
+Let $C\subseteq D$ be a separating pair and suppose that there is a UCP map $F:D\to\Cdd$ with $F(c)=c$ for $c\in C$. Then $C=D$.
+\end{lemma}
+\begin{proof}
+Let $\alpha\in S(D)$, let $O$ be an open neighbourhood of $\alpha$, and let $\gamma_j$ be as in Lemma~\ref{lem:return}. Extend $\gamma_j$ to a normal functional on $\Cdd$. Then $\beta_j=\gamma_j\circ F$ is a positive extension of $\gamma_j$, so $\sum_j\beta_j=(\alpha|_C)\circ F\in O$. The left-hand side does not depend on $O$, and $S(D)$ is Hausdorff, so $\alpha=(\alpha|_C)\circ F$. In particular two states of $D$ that agree on $C$ are equal. If $f\in D^*$ is self-adjoint and vanishes on $C$, write $f=f_+-f_-$ with $f_\pm\in D^*_+$. Then $f_+(1)=f_-(1)$ and $f_+|_C=f_-|_C$, so $f=0$. By the Hahn--Banach theorem $C=D$.
+\end{proof}
+
+\section{Reduction to factor summands}\label{sec:local}
+
+This section does not use separation.
+
+\begin{lemma}[from local to global]\label{lem:local}
+Let $C\subseteq D$ be unital C$^*$-algebras with the same unit. Suppose that for every factor atom $r$ of $\Cdd$ there is a UCP map
+\begin{equation}\label{eq:Fr}
+F_r:D\to r\Cdd\qquad\text{with}\quad F_r(c)=rc\quad(c\in C).
+\end{equation}
+Then there is a UCP map $F:D\to\Cdd$ with $F(c)=c$ for $c\in C$.
+\end{lemma}
+\begin{proof}
+Let $U=C^*(\mathbb F_\infty)$ be the full group C$^*$-algebra of the free group on generators $u_1,u_2,\dots$, and let $\iota:C\omax U\to D\omax U$ be the canonical homomorphism.
+
+\emph{Step 1: $\iota$ is injective.} If not, there is an irreducible representation $\Pi$ of $C\omax U$ on a Hilbert space $H$ that does not vanish on $\ker\iota$. Put $\pi(c)=\Pi(c\otimes1)$, $\tau(u)=\Pi(1\otimes u)$ and $P=\pi(C)''$. An element of the centre of $P$ commutes with $\pi(C)$ and, as $P\subseteq\tau(U)'$, with $\tau(U)$. So it is scalar and $P$ is a factor. Let $r$ be the corresponding factor atom, so that $\bar\pi$ restricts to an isomorphism $r\Cdd\to P$. Then $T=\bar\pi\circ F_r:D\to P$ is UCP and $T(c)=\pi(c)$ for $c\in C$, and $T(D)\subseteq P\subseteq\tau(U)'$.
+
+We claim that there is a completely positive map $\Phi:D\omax U\to\BB(H)$ with $\Phi(d\otimes u)=T(d)\tau(u)$. Let $T(d)=V^*\sigma(d)V$ be a minimal Stinespring dilation on $K$. For $x\in T(D)'$ (a von Neumann algebra, since $T(D)$ is self-adjoint) define
+\[
+\rho(x)\sum_i\sigma(d_i)V\xi_i=\sum_i\sigma(d_i)Vx\xi_i\qquad(\text{finite sums},\ d_i\in D,\ \xi_i\in H).
+\]
+The matrix $G=[T(d_i^*d_j)]_{ij}$ is positive and commutes with $\wt x=\diag(x,\dots,x)$, and so does $G^{1/2}$. With $\vec\xi=(\xi_i)$ we get
+\[
+\Bigl\lVert\sum_i\sigma(d_i)Vx\xi_i\Bigr\rVert^2=\ip{G\wt x\vec\xi}{\wt x\vec\xi}=\norm{\wt xG^{1/2}\vec\xi}^2\le\norm x^2\Bigl\lVert\sum_i\sigma(d_i)V\xi_i\Bigr\rVert^2 .
+\]
+So $\rho(x)$ is well defined and bounded, and $\rho$ is a unital $*$-homomorphism $T(D)'\to\sigma(D)'$ with $\rho(x)V=Vx$; the identity $\rho(x^*)=\rho(x)^*$ is checked on the generating vectors. The commuting representations $\sigma$ and $\rho\circ\tau$ define a representation of $D\omax U$, and its compression by $V$ is the required $\Phi$, since $V^*\sigma(d)\rho(\tau(u))V=V^*\sigma(d)V\tau(u)=T(d)\tau(u)$.
+
+Now $\Phi\circ\iota=\Pi$ on elementary tensors, hence everywhere, so $\Pi$ vanishes on $\ker\iota$, a contradiction.
+
+\emph{Step 2: construction of $F$.} Represent $C$ universally on $H$, so that $C''=\Cdd$. Let $v_1,\dots,v_k\in\cU(C')$. Let $\tau:U\to C'$ be the representation with $\tau(u_j)=v_j$ for $j\le k$ and $\tau(u_j)=1$ for $j>k$. The representation $c\otimes u\mapsto c\,\tau(u)$ of $C\omax U$ extends, by Step 1 and Input~\ref{in:arv}, to a UCP map $\wt\Phi:D\omax U\to\BB(H)$. Put $\Phi(d)=\wt\Phi(d\otimes1)$. Then $\Phi|_C=\id$, and as $\wt\Phi(1\otimes u_j)=v_j$ is unitary, Input~\ref{in:choi} gives $\Phi(d)v_j=\wt\Phi(d\otimes u_j)=v_j\Phi(d)$ for $j\le k$ and $d\in D$.
+
+The set of UCP maps $\Phi:D\to\BB(H)$ with $\Phi|_C=\id$ is compact in the point-ultraweak topology. For each $v\in\cU(C')$ the maps whose range commutes with $v$ form a closed subset, and we have just seen that finitely many of these subsets always intersect. By compactness there is a UCP map $F$ with $F|_C=\id$ and $F(D)\subseteq\cU(C')'=C''=\Cdd$.
+\end{proof}
+
+\begin{notation}\label{not:atom}
+From now on, when $C\subseteq D$ are separable and $r$ is a factor atom of $\Cdd$, we write
+\[
+P=r\Cdd,\qquad N=r\Ddd r .
+\]
+Both have the unit $r$, and $P\subseteq N$ is a unital inclusion of von Neumann algebras. We do not assume that $r$ is central in $\Ddd$, and $N$ need not be $\sigma$-finite.
+\end{notation}
+
+\begin{lemma}\label{lem:atom}
+Let $C\subseteq D$ be separable and let $r$ be a factor atom of $\Cdd$.
+\begin{enumerate}[label=(\alph*)]
+\item $P$ has separable predual.
+\item If there is a UCP map $G:N\to P$ with $G(x)=x$ for all $x\in P$, then $F_r(d)=G(rdr)$ satisfies \eqref{eq:Fr}.
+\item If $P$ is of type I, then \eqref{eq:Fr} holds for some UCP map $F_r$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $\gamma$ be a normal state of $P$. The kernel of its GNS representation is an ultraweakly closed ideal of the factor $P$, hence $0$. The GNS space is separable because $C$ is separable and $rC$ is ultraweakly dense in $P$. So $P$ is isomorphic to a von Neumann algebra on a separable Hilbert space.
+(b) $r$ commutes with $C$, so $F_r(c)=G(rc)=rc$.
+(c) Here $P\cong\BB(K)$ for a Hilbert space $K$, and $c\mapsto rc$ extends to a UCP map $D\to\BB(K)$ by Input~\ref{in:arv}.
+\end{proof}
+
+By Lemmas~\ref{lem:fix}, \ref{lem:local} and \ref{lem:atom}, it remains to construct a UCP retraction $N\to P$ when $P$ is continuous and $C\subseteq D$ is a separating pair.
+
+\section{Normal extensions and their minimal vectors}\label{sec:minimal}
+
+In this section $C\subseteq D$ are separable unital C$^*$-algebras with the same unit, $r$ is a factor atom of $\Cdd$, and $P\subseteq N$ are as in Notation~\ref{not:atom}. Separation is not assumed. We regard $L^2(N)$ as a left and right module over $N$ and hence over $P$.
+
+\begin{definition}\label{def:F}
+For $\gamma\in P_*^+$ let $F_\gamma=\{\alpha\in N_*^+:\alpha|_P=\gamma\}$ and let $K_\gamma$ be the norm closed convex hull of $\{\sqrt\alpha:\alpha\in F_\gamma\}$ in $L^2(N)$. Let $\zeta_\gamma$ be the unique element of minimal norm of $K_\gamma$, and put $c(\gamma)=\norm{\zeta_\gamma}_2^2$ and $b_\gamma=\omega_{\zeta_\gamma}\in N_*^+$.
+\end{definition}
+
+\begin{lemma}\label{lem:Fgamma}
+Let $\gamma\in P_*^+$ and put $\dot\gamma(c)=\gamma(rc)$ for $c\in C$. If $\alpha\in F_\gamma$, then $d\mapsto\alpha(rdr)$ is a positive functional on $D$ extending $\dot\gamma$. Conversely, if $\beta\in D^*_+$ extends $\dot\gamma$, then its normal extension to $\Ddd$ satisfies $\beta(x)=\beta(rxr)$ for $x\in\Ddd$, and $\beta|_N\in F_\gamma$. These two maps are inverse to each other. In particular $F_\gamma\neq\emptyset$, and if $\gamma$ is a state, $F_\gamma$ corresponds to the compact metrizable set of all states of $D$ that extend $\dot\gamma$.
+\end{lemma}
+\begin{proof}
+The first statement is clear since $rcr=rc$. Let $\beta\in D_+^*$ extend $\dot\gamma$. The normal functionals $\beta|_{\Cdd}$ and $x\mapsto\gamma(rx)$ agree on $C$, hence on $\Cdd$. So $\beta(r)=\gamma(r)=\beta(1)$, thus $\beta(1-r)=0$, and $\beta=\beta(r\,\cdot\,r)$ by the Cauchy--Schwarz inequality. For $x\in P$ we get $\beta(x)=\gamma(x)$. The maps are clearly inverse to each other. Finally $\dot\gamma$ has a positive extension to $D$ by the Hahn--Banach theorem.
+\end{proof}
+
+\begin{lemma}\label{lem:cov}
+Let $\gamma\in P_*^+$.
+\begin{enumerate}[label=(\alph*)]
+\item $xF_\gamma x^*\subseteq F_{x\gamma x^*}$ for $x\in P$.
+\item $\zeta_\gamma\in L^2(N)_+$, and $\zeta_{u\gamma u^*}=u\zeta_\gamma u^*$ for $u\in\cU(P)$, and $\zeta_{t\gamma}=\sqrt t\,\zeta_\gamma$ for $t\ge0$. Hence $c(u\gamma u^*)=c(\gamma)$ and $c(t\gamma)=t\,c(\gamma)$.
+\item $0\le b_\gamma|_P\le\gamma$. In particular $c(\gamma)\le\gamma(1)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For $y\in P$, $(x\alpha x^*)(y)=\alpha(x^*yx)=\gamma(x^*yx)$.
+(b) $K_\gamma$ is contained in the closed convex cone $L^2(N)_+$. By (a), applied to $u$ and $u^*$, and by \eqref{eq:rootrule}, $v\mapsto uvu^*$ is an isometry of $L^2(N)$ that maps $\{\sqrt\alpha:\alpha\in F_\gamma\}$ onto $\{\sqrt\beta:\beta\in F_{u\gamma u^*}\}$. So it maps $K_\gamma$ onto $K_{u\gamma u^*}$ and minimal vectors to minimal vectors. The statement on scaling is similar.
+(c) Let $x\in P_+$. For a convex combination $Y=\sum_it_i\sqrt{\alpha_i}$ with $\alpha_i\in F_\gamma$, convexity of $\norm\cdot^2$ gives $\norm{x^{1/2}Y}_2^2\le\sum_it_i\norm{x^{1/2}\sqrt{\alpha_i}}_2^2=\sum_it_i\alpha_i(x)=\gamma(x)$. Letting $Y\to\zeta_\gamma$ gives $b_\gamma(x)\le\gamma(x)$.
+\end{proof}
+
+\begin{lemma}[continuity]\label{lem:cont}
+Let $\gamma,\delta\in P_*^+$. For every $\alpha\in F_\gamma$ there is $\beta\in F_\delta$ with
+\begin{equation}\label{eq:cont}
+\norm{\alpha-\beta}\le\bigl(\sqrt{\norm\gamma}+\sqrt{\norm\delta}\bigr)\norm{\gamma-\delta}^{1/2}.
+\end{equation}
+Consequently $c:P_*^+\to[0,\infty)$ is norm continuous.
+\end{lemma}
+\begin{proof}
+Work in $L^2(P)$ with its left $P$-action, and let $e$ be the projection onto the closure of $P\sqrt\gamma$. Then $e$ commutes with the left action of $P$. Since $\norm{x\sqrt\gamma}_2^2=\gamma(x^*x)=\norm{x\sqrt\alpha}_2^2$ for $x\in P$, there is a left $P$-linear isometry $U:eL^2(P)\to L^2(N)$ with $U(x\sqrt\gamma)=x\sqrt\alpha$. Put
+\[
+\delta_1(x)=\ip{x\,e\sqrt\delta}{e\sqrt\delta},\qquad\delta_2(x)=\ip{x(1-e)\sqrt\delta}{(1-e)\sqrt\delta}\qquad(x\in P).
+\]
+Then $\delta=\delta_1+\delta_2$, because $e$ commutes with $P$. Choose $\beta_2\in F_{\delta_2}$ by Lemma~\ref{lem:Fgamma}, and let $\beta_1=\omega_{Ue\sqrt\delta}\in N_*^+$. Since $U$ is a $P$-linear isometry, $\beta_1|_P=\delta_1$, so $\beta=\beta_1+\beta_2\in F_\delta$.
+
+In the representation of $N$ on $L^2(N)\oplus L^2(N)$ the vectors $a=(\sqrt\alpha,0)$ and $b=(Ue\sqrt\delta,\sqrt{\beta_2})$ implement $\alpha$ and $\beta$, and, since $\sqrt\gamma=e\sqrt\gamma$ and $\norm{\sqrt{\beta_2}}^2=\delta_2(1)$,
+\[
+\norm{a-b}^2=\norm{\sqrt\gamma-e\sqrt\delta}_2^2+\norm{(1-e)\sqrt\delta}_2^2=\norm{\sqrt\gamma-\sqrt\delta}_2^2 .
+\]
+Now \eqref{eq:cont} follows from \eqref{eq:vec} and \eqref{eq:PS}.
+
+Let $\kappa$ be the square root of the right-hand side of \eqref{eq:cont}. By \eqref{eq:PS} every $\sqrt\alpha$ with $\alpha\in F_\gamma$ is within $\kappa$ of some $\sqrt\beta$ with $\beta\in F_\delta$. Hence $K_\gamma$ lies in the closed $\kappa$-neighbourhood of $K_\delta$, and $\sqrt{c(\delta)}\le\sqrt{c(\gamma)}+\kappa$. By symmetry $\abs{\sqrt{c(\gamma)}-\sqrt{c(\delta)}}\le\kappa$, and $\kappa\to0$ as $\delta\to\gamma$ in norm.
+\end{proof}
+
+\section{Positivity of the minimum}\label{sec:pos}
+
+This section contains the step in which separation is used in an essential way.
+
+\begin{theorem}\label{thm:pos}
+Let $C\subseteq D$ be a separating pair, and let $r$ be a factor atom of $\Cdd$ such that $P=r\Cdd$ is a continuous factor. Then $c(\gamma)>0$ for every nonzero $\gamma\in P_*^+$, faithful or not.
+\end{theorem}
+
+By Lemma~\ref{lem:cov}(b) we may assume that $\gamma$ is a state. The proof is by contradiction, but the assumption $c(\gamma)=0$ is used only in Lemma~\ref{lem:sequence} and thus in Lemma~\ref{lem:dense} and at the end. Throughout this section $C\subseteq D$, $r$, $P$, $N$ are as in the theorem and $\gamma$ is a fixed normal state of $P$.
+
+\subsection{Set-up}\label{sec:setup}
+Let $H$ be the closure of $P\sqrt\gamma$ in $L^2(P)$ and $\xi=\sqrt\gamma\in H$. This is the GNS space of $\gamma$, it is separable, and $P$ acts on it faithfully (Lemma~\ref{lem:atom}(a)), so we regard $P\subseteq\BB(H)$. Write $\dot c=rc\in P$ for $c\in C$. The set $\dot C=rC$ is ultraweakly dense in $P$, so $\dot C\xi$ is dense in $H$ and $\dot C\,'=P'$. Let
+\[
+R=P'\cap\BB(H).
+\]
+As the commutant of a continuous factor on a separable Hilbert space, $R$ is a continuous factor with separable predual. (One has $R\cong(pPp)^{\mathrm{op}}$ with $p=s(\gamma)$; $\gamma$ need not be faithful.)
+
+Let $X\subseteq S(D)$ be the compact metrizable set of states extending $\dot\gamma$. For $\alpha\in X$ define
+\[
+V_\alpha:H\to H_\alpha,\quad V_\alpha(\dot c\,\xi)=\pi_\alpha(c)\eta_\alpha;\qquad \Phi_\alpha(d)=V_\alpha^*\pi_\alpha(d)V_\alpha\quad(d\in D).
+\]
+Since $\norm{\pi_\alpha(c)\eta_\alpha}^2=\alpha(c^*c)=\gamma(rc^*c)=\norm{\dot c\,\xi}^2$, $V_\alpha$ is a well-defined isometry, and
+\begin{equation}\label{eq:Vint}
+V_\alpha\dot c=\pi_\alpha(c)V_\alpha,\qquad V_\alpha^*\pi_\alpha(c)=\dot cV_\alpha^*\qquad(c\in C).
+\end{equation}
+Hence $\Phi_\alpha:D\to\BB(H)$ is UCP with $\Phi_\alpha(c)=\dot c$. From \eqref{eq:Vint} we also get
+\begin{equation}\label{eq:compress}
+V_\alpha^*TV_\alpha\in R\qquad\text{for }T\in\pi_\alpha(D)' .
+\end{equation}
+For $d\in D$ and $u,v\in H$ the function $\alpha\mapsto\ip{\Phi_\alpha(d)u}{v}$ is continuous on $X$: for $u=\dot c\,\xi$ and $v=\dot c'\xi$ it is $\alpha(c'^*dc)$, and the general case follows by uniform approximation. We say that a UCP map $\Psi:D\to\BB(H)$ is \emph{admissible} if $\Psi(c)=\dot c$ for all $c\in C$. All $\Phi_\alpha$ are admissible.
+
+\subsection{Return columns}
+
+\begin{lemma}\label{lem:column}
+Let $O\subseteq X$ be nonempty and relatively open. There are $v_1,\dots,v_m\in R$ with $\sum_jv_j^*v_j=1$ such that for every admissible $\Psi$ the state $d\mapsto\sum_j\ip{\Psi(d)v_j\xi}{v_j\xi}$ belongs to $O$.
+\end{lemma}
+\begin{proof}
+Let $O=X\cap O'$ with $O'$ open in $S(D)$, choose $\alpha\in O$, and let $\gamma_1,\dots,\gamma_m\in C_+^*$ be as in Lemma~\ref{lem:return} for $\alpha$ and $O'$. Then $\sum_j\gamma_j=\alpha|_C=\dot\gamma$. The positive sesquilinear form $(\dot c\,\xi,\dot c'\xi)\mapsto\gamma_j(c'^*c)$ is dominated by the inner product of $H$, so there is an operator $h_j$ with $0\le h_j\le1$ and $\ip{h_j\dot c\,\xi}{\dot c'\xi}=\gamma_j(c'^*c)$. It commutes with $\dot C$, thus $h_j\in R$, and $\sum_jh_j=1$. Put $v_j=h_j^{1/2}$. For an admissible $\Psi$, the functional $\beta_j(d)=\ip{\Psi(d)v_j\xi}{v_j\xi}$ is positive and
+\[
+\beta_j(c)=\ip{\dot cv_j\xi}{v_j\xi}=\ip{\dot ch_j\xi}{\xi}=\gamma_j(c)\qquad(c\in C).
+\]
+By Lemma~\ref{lem:return}, $\sum_j\beta_j\in O'$, and $\sum_j\beta_j$ extends $\dot\gamma$.
+\end{proof}
+
+\begin{lemma}\label{lem:adapted}
+Let $O\subseteq X$ be nonempty and relatively open, let $g=g^*\in R_*$ with $g(1)=0$ and let $\eps>0$. There are $a_1,\dots,a_s\in R$ such that
+\begin{equation}\label{eq:adapted}
+\sum_{l=1}^sa_l^*a_l=1,\qquad\sum_{l=1}^s\norm{g(a_l^*\,\cdot\,a_l)}<\frac\eps3,
+\end{equation}
+where the norms are those of functionals on $R$, and such that for every admissible $\Psi$ the state $d\mapsto\sum_l\ip{\Psi(d)a_l\xi}{a_l\xi}$ belongs to $O$.
+\end{lemma}
+\begin{proof}
+Let $v_1,\dots,v_m$ be as in Lemma~\ref{lem:column}. The matrix $[g(v_i^*v_j)]_{ij}$ is Hermitian and has trace $g(\sum_iv_i^*v_i)=0$. Hence some unitary conjugate of it has zero diagonal (diagonalize it, then conjugate with the discrete Fourier matrix, which makes all diagonal entries equal to the normalized trace). So there is a scalar unitary matrix $[u_{kj}]$ such that $w_k=\sum_ju_{kj}v_j\in R$ satisfies
+\[
+g(w_k^*w_k)=\sum_{i,j}\overline{u_{ki}}\,u_{kj}\,g(v_i^*v_j)=0\quad(1\le k\le m),\qquad\sum_kw_k^*xw_k=\sum_jv_j^*xv_j\quad(x\in\BB(H)).
+\]
+The functionals $g_k(x)=g(w_k^*xw_k)$ on $R$ are normal and vanish at $1$. By Input~\ref{in:popa} there is a finite partition of $1$ into projections $p_i\in R$ with $\norm{\sum_ip_ig_kp_i}<\eps/(3m)$ for all $k$. Here
+\begin{equation}\label{eq:blocknorm}
+\Bigl\lVert\sum_ip_ig_kp_i\Bigr\rVert=\sum_i\norm{p_ig_kp_i}.
+\end{equation}
+The inequality $\le$ is clear. For $\ge$, choose contractions $x_i\in p_iRp_i$ with $g_k(x_i)\ge\norm{p_ig_kp_i}-\kappa$ and evaluate at the contraction $\sum_ix_i$.
+
+Let $(a_l)$ be the family $(p_iw_k)_{i,k}$. Then $\sum_la_l^*a_l=\sum_kw_k^*w_k=1$. Since $g((p_iw_k)^*x\,p_iw_k)=g_k(p_ixp_i)$, the second sum in \eqref{eq:adapted} is $\sum_k\sum_i\norm{p_ig_kp_i}<\eps/3$. If $\Psi$ is admissible, so is $\Psi'(d)=\sum_ip_i\Psi(d)p_i$, because $p_i\in R$ commutes with $\dot C$. Finally
+\[
+\sum_l\ip{\Psi(d)a_l\xi}{a_l\xi}=\sum_k\ip{\Psi'(d)w_k\xi}{w_k\xi}=\sum_j\ip{\Psi'(d)v_j\xi}{v_j\xi},
+\]
+and the last expression defines an element of $O$ by Lemma~\ref{lem:column}.
+\end{proof}
+
+\subsection{Nearly disjoint extensions}
+
+\begin{lemma}\label{lem:overlap}
+Let $\pi_1,\pi_2$ be representations of $D$ on $H_1,H_2$, let $a\in H_1$ and $b\in H_2$ be unit vectors with $\bar\pi_1(r)a=a$ and $\bar\pi_2(r)b=b$, and let $\lambda,\mu$ be the normal states of $N$ that they implement. Then for every contraction $T:H_1\to H_2$ with $T\pi_1(d)=\pi_2(d)T$ $(d\in D)$,
+\begin{equation}\label{eq:overlap}
+\abs{\ip{Ta}{b}}^2\le2\ip{\sqrt\lambda}{\sqrt\mu}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $q\in N$ be the support projection of the positive part $(\lambda-\mu)_+$. As $\lambda(r)=\mu(r)=1$, $\lambda(q)-\mu(q)=\frac12\norm{\lambda-\mu}$. $T$ intertwines $\bar\pi_1$ and $\bar\pi_2$ (Section~\ref{sec:conv}), so
+\[
+\ip{Ta}{b}=\ip{T\bar\pi_1(q)a}{\bar\pi_2(q)b}+\ip{T\bar\pi_1(r-q)a}{\bar\pi_2(r-q)b},
+\]
+the mixed terms being zero. The Cauchy--Schwarz inequality gives $\abs{\ip{Ta}{b}}\le\mu(q)^{1/2}+\lambda(r-q)^{1/2}$, and therefore
+\[
+\abs{\ip{Ta}{b}}^2\le2\bigl(\mu(q)+\lambda(r-q)\bigr)=2-\norm{\lambda-\mu}\le2-\norm{\sqrt\lambda-\sqrt\mu}_2^2=2\ip{\sqrt\lambda}{\sqrt\mu}
+\]
+by \eqref{eq:PS}.
+\end{proof}
+
+The bound does not depend on $T$. It would not be enough to make the overlap of the cyclic vectors small: for $D=M_2$ acting on $\C^2$, the states of the basis vectors $e_1,e_2$ have orthogonal cone vectors, but $\ip{e_{21}e_1}{e_2}=1$. This is why elements $d_j^*d_i$ are inserted below.
+
+\begin{lemma}\label{lem:sequence}
+Suppose $c(\gamma)=0$. Then there is a sequence $(\alpha_n)_{n\ge1}$ in $X$ such that, with $V_n=V_{\alpha_n}$ and $\pi_n=\pi_{\alpha_n}$, for all $u,v\in H$
+\begin{equation}\label{eq:disjoint}
+\lim_{\substack{m,n\to\infty\\m\ne n}}\ \sup_T\ \abs{\ip{TV_mu}{V_nv}}=0,
+\end{equation}
+where $T$ runs over all contractions $H_{\alpha_m}\to H_{\alpha_n}$ intertwining $\pi_m$ and $\pi_n$.
+\end{lemma}
+\begin{proof}
+\emph{(i) A choice principle.} Let $\rho_1,\dots,\rho_q$ be normal states of $N$ and $\delta>0$. There is $\alpha\in F_\gamma$ with $\ip{\sqrt\alpha}{\sqrt{\rho_i}}<\delta$ for all $i$. Indeed, $0\in K_\gamma$, so there is a convex combination $Y=\sum_kt_k\sqrt{\beta_k}$ with $\beta_k\in F_\gamma$ and $\ip YS<\delta$ for $S=\sum_i\sqrt{\rho_i}$. Hence $\ip{\sqrt{\beta_k}}S<\delta$ for some $k$. All the numbers $\ip{\sqrt{\beta_k}}{\sqrt{\rho_i}}$ are nonnegative by \ref{H3}, so each of them is $<\delta$.
+
+\emph{(ii) Recursion.} Let $(d_i)_{i\ge1}$ be a norm dense sequence in $C$. We identify $X$ with $F_\gamma$ (Lemma~\ref{lem:Fgamma}); in particular $\bar\pi_\alpha(r)\eta_\alpha=\eta_\alpha$ for $\alpha\in X$. Choose $\alpha_1\in X$ arbitrarily. Suppose $\alpha_1,\dots,\alpha_{n-1}$ have been chosen. For $1\le m<n$ and $1\le i,j\le n$ consider the vector $\pi_m(d_j^*d_i)\eta_{\alpha_m}$. Since $r$ is central in $\Cdd$, it is fixed by $\bar\pi_m(r)$. If it is nonzero, let $\rho_{mij}$ be the normal state of $N$ implemented by its normalization. By (i) there is $\alpha_n\in X$ with
+\[
+\ip{\sqrt{\alpha_n}}{\sqrt{\rho_{mij}}}<2^{-n}\qquad\text{for all these finitely many }(m,i,j).
+\]
+
+\emph{(iii) Estimate.} Let $m<n$, $i,j\le n$ and let $T:H_{\alpha_m}\to H_{\alpha_n}$ be an intertwining contraction. By Lemma~\ref{lem:overlap},
+\begin{equation}\label{eq:insert}
+\abs{\ip{TV_m\dot d_i\xi}{V_n\dot d_j\xi}}=\abs{\ip{T\pi_m(d_j^*d_i)\eta_{\alpha_m}}{\eta_{\alpha_n}}}\le\norm{d_j^*d_i}\,(2\cdot2^{-n})^{1/2}.
+\end{equation}
+If $m>n$ and $i,j\le m$, we apply this to $T^*$ and obtain the bound $\norm{d_i^*d_j}(2\cdot2^{-m})^{1/2}$. So \eqref{eq:disjoint} holds for $u=\dot d_i\xi$ and $v=\dot d_j\xi$. Such vectors are dense in $H$, and
+\[
+\abs{\ip{TV_mu}{V_nv}-\ip{TV_mu'}{V_nv'}}\le\norm{u-u'}\norm v+\norm{u'}\norm{v-v'}
+\]
+uniformly in $m$, $n$, $T$. So \eqref{eq:disjoint} holds for all $u,v\in H$.
+\end{proof}
+The limit \eqref{eq:disjoint} is uniform in $T$ for each fixed pair $(u,v)$. Uniformity in $(u,v)$ is neither claimed nor needed.
+
+\subsection{The Baire argument}\label{sec:baire}
+For $g=g^*\in R_*$ and $\alpha\in X$ put
+\[
+\Delta_g(\alpha)=\sup\bigl\{\abs{g(V_\alpha^*TV_\alpha)}:T\in\pi_\alpha(D)',\ 0\le T\le1\bigr\},\qquad X(g,\eps)=\{\alpha\in X:\Delta_g(\alpha)<\eps\},
+\]
+which makes sense by \eqref{eq:compress}.
+
+\begin{lemma}\label{lem:open}
+$X(g,\eps)$ is open in $X$ for all $g=g^*\in R_*$ and $\eps>0$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal K=\{(\alpha,\lambda):\alpha\in X,\ \lambda\in D^*,\ 0\le\lambda\le\alpha\}$. This is a weak$^*$ closed subset of $X\times\{\lambda:\norm\lambda\le1\}$, hence compact. For fixed $\alpha$, the formula
+\[
+\lambda(y^*x)=\ip{T\pi_\alpha(x)\eta_\alpha}{\pi_\alpha(y)\eta_\alpha}\qquad(x,y\in D)
+\]
+is a bijection between $\{\lambda:0\le\lambda\le\alpha\}$ and $\{T\in\pi_\alpha(D)':0\le T\le1\}$. Write $T_\lambda$ for the operator corresponding to $\lambda$ and $L(\alpha,\lambda)=V_\alpha^*T_\lambda V_\alpha\in R$. For $c,c'\in C$ we have $\ip{L(\alpha,\lambda)\dot c\,\xi}{\dot c'\xi}=\lambda(c'^*c)$, which is continuous on $\mathcal K$. As $\norm{L(\alpha,\lambda)}\le1$ and $\dot C\xi$ is dense, $L$ is continuous for the weak operator topology, and so $g\circ L$ is continuous on $\mathcal K$, because $g$ is normal and the range of $L$ is bounded. For fixed $\alpha$ the supremum in $\Delta_g(\alpha)$ is therefore attained, so the complement of $X(g,\eps)$ in $X$ is the projection to $X$ of the compact set $\{(\alpha,\lambda)\in\mathcal K:\abs{g(L(\alpha,\lambda))}\ge\eps\}$.
+\end{proof}
+
+\begin{lemma}\label{lem:dense}
+Suppose $c(\gamma)=0$. Then $X(g,\eps)$ is dense in $X$ for all $\eps>0$ and all $g=g^*\in R_*$ with $g(1)=0$.
+\end{lemma}
+\begin{proof}
+Let $(\alpha_n)$ be the sequence of Lemma~\ref{lem:sequence}. After passing to a subsequence, for which \eqref{eq:disjoint} remains true, we may assume $\alpha_n\to\beta\in X$. Now let $O\subseteq X$ be nonempty and relatively open. The choices are made in the following order.
+
+\emph{(i) The column.} Take $a_1,\dots,a_s\in R$ as in Lemma~\ref{lem:adapted} for $O$, $g$, $\eps$.
+
+\emph{(ii) Approximation of $g$.} Finite sums of vector functionals are norm dense in $R_*$. Choose $u_1,\dots,u_q,v_1,\dots,v_q\in H$ such that $g_0(x)=\sum_{h=1}^q\ip{xu_h}{v_h}$ satisfies $\norm{g-g_0}<\eps/6$ on $R$.
+
+\emph{(iii) The indices.} For $(\theta_1,\dots,\theta_s)\in X^s$ the functional $d\mapsto\sum_l\ip{\Phi_{\theta_l}(d)a_l\xi}{a_l\xi}$ is in $X$, because on $c\in C$ it takes the value $\ip{\dot c\sum_la_l^*a_l\xi}{\xi}=\dot\gamma(c)$. It depends continuously on $(\theta_l)$. At $(\beta,\dots,\beta)$ it belongs to $O$ by Lemma~\ref{lem:adapted} with $\Psi=\Phi_\beta$. So there is $n_0$ such that
+\begin{equation}\label{eq:alphanew}
+\alpha(d)=\sum_{l=1}^s\ip{\Phi_{\alpha_{n_l}}(d)a_l\xi}{a_l\xi}
+\end{equation}
+defines an element $\alpha$ of $O$ whenever $n_1,\dots,n_s\ge n_0$. By \eqref{eq:disjoint}, applied to the finitely many pairs $(a_lu_h,a_kv_h)$, we can choose \emph{distinct} $n_1,\dots,n_s\ge n_0$ such that
+\begin{equation}\label{eq:offdiag}
+\sum_{k\ne l}\sum_{h=1}^q\sup_T\abs{\ip{TV_{n_l}a_lu_h}{V_{n_k}a_kv_h}}<\frac\eps3,
+\end{equation}
+the supremum being over contractions $T:H_{\alpha_{n_l}}\to H_{\alpha_{n_k}}$ intertwining the representations of $D$.
+
+\emph{(iv) The commutant of the direct sum.} Let $\sigma=\bigoplus_l\pi_{n_l}$ on $\bigoplus_lH_{\alpha_{n_l}}$ and $Wv=\bigoplus_lV_{n_l}a_lv$ for $v\in H$. By \eqref{eq:adapted}, $W$ is an isometry. By \eqref{eq:Vint} and $a_l\in R$, $\sigma(c)W=W\dot c$ for $c\in C$. The state \eqref{eq:alphanew} is $\alpha(d)=\ip{\sigma(d)W\xi}{W\xi}$. Let $T=[T_{kl}]\in\sigma(D)'$ with $0\le T\le1$. Each $T_{kl}$ is an intertwining contraction. Let $T_0=\diag(T_{11},\dots,T_{ss})$ and $T_1=T-T_0$. Then $0\le T_0\le1$, so $\norm{T_1}\le1$. The operators $W^*TW$ and $W^*T_0W=\sum_la_l^*(V_{n_l}^*T_{ll}V_{n_l})a_l$ belong to $R$, hence so does $W^*T_1W$. By \eqref{eq:adapted},
+\[
+\abs{g(W^*T_0W)}\le\sum_l\norm{g(a_l^*\,\cdot\,a_l)}<\frac\eps3 .
+\]
+By (ii) and \eqref{eq:offdiag},
+\[
+\abs{g(W^*T_1W)}\le\frac\eps6+\abs{g_0(W^*T_1W)}\le\frac\eps6+\sum_{k\ne l}\sum_h\abs{\ip{T_{kl}V_{n_l}a_lu_h}{V_{n_k}a_kv_h}}<\frac\eps2 .
+\]
+Therefore
+\begin{equation}\label{eq:fivesix}
+\abs{g(W^*TW)}<\tfrac56\eps\qquad\text{for all }T\in\sigma(D)',\ 0\le T\le1 .
+\end{equation}
+
+\emph{(v) Passage to the cyclic subspace.} Let $H'$ be the closure of $\sigma(D)W\xi$. Since $W\dot c\,\xi=\sigma(c)W\xi$ and $\dot C\xi$ is dense in $H$, we have $W(H)\subseteq H'$. The representation $\sigma|_{H'}$ with cyclic vector $W\xi$ is the GNS representation of $\alpha$, and under this identification $V_\alpha=W$, since both maps send $\dot c\,\xi$ to $\sigma(c)W\xi$. If $T'\in(\sigma|_{H'})(D)'$ and $0\le T'\le1$, extend $T'$ by $0$ on $H'^\perp$ to an operator $T$. As $H'$ is reducing for $\sigma$, $T\in\sigma(D)'$ and $0\le T\le1$, and $V_\alpha^*T'V_\alpha=W^*TW$. By \eqref{eq:fivesix}, $\Delta_g(\alpha)\le\frac56\eps<\eps$. So $\alpha\in O\cap X(g,\eps)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pos}]
+Suppose $c(\gamma)=0$ for a normal state $\gamma$ of $P$. As $R_*$ is norm separable, there is a countable norm dense subset $\mathcal G$ of $\{g=g^*\in R_*:g(1)=0\}$. By Lemmas~\ref{lem:open} and~\ref{lem:dense} and Baire's theorem in the compact space $X$, there is
+\[
+\alpha\in\bigcap_{g\in\mathcal G}\bigcap_{k\ge1}X(g,1/k).
+\]
+Let $T\in\pi_\alpha(D)'$ with $0\le T\le1$ and $y=V_\alpha^*TV_\alpha\in R$. Then $g(y)=0$ for all $g\in\mathcal G$, hence for all self-adjoint $g\in R_*$ with $g(1)=0$. Applying this to $g=\omega-\omega'$ for normal states $\omega,\omega'$ of $R$, we see that all normal states of $R$ take the same value at $y$, so $y$ is a scalar.
+
+Let $\lambda\in D^*$ with $0\le\lambda\le\alpha$, and let $T_\lambda$ be the corresponding operator. Then $V_\alpha^*T_\lambda V_\alpha=t1$ with $t=\ip{T_\lambda\eta_\alpha}{\eta_\alpha}=\lambda(1)$, because $\eta_\alpha=V_\alpha\xi$, and for $c\in C$
+\begin{equation}\label{eq:scalar}
+\lambda(c)=\ip{T_\lambda\pi_\alpha(c)\eta_\alpha}{\eta_\alpha}=\ip{V_\alpha^*T_\lambda V_\alpha\dot c\,\xi}{\xi}=\lambda(1)\dot\gamma(c).
+\end{equation}
+By Input~\ref{in:choquet} there is a probability measure $\mu$ on $P(D)$ representing $\alpha$. For a Borel set $E\subseteq P(D)$ the functional $\lambda_E=\int_E\psi\dd\mu(\psi)$ satisfies $0\le\lambda_E\le\alpha$, so \eqref{eq:scalar} gives $\int_E\psi(c)\dd\mu(\psi)=\mu(E)\dot\gamma(c)$ for all $E$ and all $c\in C$. Hence $\psi(c)=\dot\gamma(c)$ for $\mu$-almost every $\psi$, for each $c$, and so for almost every $\psi$ simultaneously for all $c$ in a countable dense subset of $C$. So there is $\psi\in P(D)$ with $\psi|_C=\dot\gamma$. By Lemma~\ref{lem:pure}(a), $\dot\gamma$ is a pure state of $C$. But the GNS representation of $\dot\gamma$ is $c\mapsto\dot c$ on $H$ with cyclic vector $\xi$, and its commutant $R$ is a continuous factor, so it is not irreducible. This contradiction proves $c(\gamma)>0$.
+\end{proof}
+
+\section{Invariant extensions; types II and III\texorpdfstring{$_\lambda$, $0\le\lambda<1$}{ lambda, 0<=lambda<1}}\label{sec:semifinite}
+
+In this section $C\subseteq D$ are separable unital C$^*$-algebras with the same unit, $r$ is a factor atom of $\Cdd$ with $P=r\Cdd$ continuous, and we assume
+\begin{equation}\label{eq:cpos}
+c(\gamma)>0\qquad\text{for every nonzero }\gamma\in P_*^+ .
+\end{equation}
+For separating pairs this is Theorem~\ref{thm:pos}. Separation is not used otherwise.
+
+\begin{proposition}[invariant extension]\label{prop:inv}
+Let $G\subseteq\cU(P)$ be a subgroup and let $\gamma\in P_*^+$ satisfy $u\gamma u^*=\gamma$ for $u\in G$. Then there is $\alpha\in F_\gamma$ with $u\alpha u^*=\alpha$ for all $u\in G$.
+\end{proposition}
+\begin{proof}
+Let $\mathcal S$ be the set of $\alpha\in N_*^+$ with $u\alpha u^*=\alpha$ for $u\in G$ and $\alpha|_P\le\gamma$, ordered by $\alpha\le\alpha'$ if $\alpha'-\alpha\in N_*^+$. It contains $0$. If $(\alpha_i)$ is a chain in $\mathcal S$, then $\norm{\alpha_j-\alpha_i}=\alpha_j(1)-\alpha_i(1)$ for $\alpha_i\le\alpha_j$, and $\alpha_i(1)\le\gamma(1)$. So the chain is a norm Cauchy net, and its limit is in $\mathcal S$ and is an upper bound. By Zorn's lemma $\mathcal S$ has a maximal element $\alpha$. Let $\delta=\gamma-\alpha|_P\in P_*^+$, which is $G$-invariant. Suppose $\delta\ne0$. For $u\in G$, Lemma~\ref{lem:cov}(b) gives $u\zeta_\delta u^*=\zeta_{u\delta u^*}=\zeta_\delta$. Hence $b_\delta=\omega_{\zeta_\delta}$, whose density is $\zeta_\delta^2$, satisfies $ub_\delta u^*=b_\delta$. By \eqref{eq:cpos} $b_\delta\ne0$, and $b_\delta|_P\le\delta$ by Lemma~\ref{lem:cov}(c). So $\alpha+b_\delta\in\mathcal S$, contradicting maximality. Thus $\alpha|_P=\gamma$.
+\end{proof}
+
+\begin{proposition}\label{prop:exp}
+Let $T\subseteq P$ be a semifinite von Neumann subalgebra with the same unit, and let $E:P\to T$ be a normal conditional expectation. Then there is a UCP map $\Psi:N\to T$ with $\Psi|_P=E$.
+\end{proposition}
+\begin{proof}
+Let $\tau$ be a faithful normal semifinite trace on $T$ and let $e\in T$ be a nonzero projection with $\tau(e)<\infty$. Define a normal state of $P$ by
+\[
+\gamma_e(x)=\tau(e)^{-1}\tau(eE(x)e)\qquad(x\in P).
+\]
+Let $G_e=\{u+(1-e):u\in\cU(eTe)\}$. For $w=u+(1-e)\in G_e$ we have $eE(w^*xw)e=ew^*E(x)we=u^*(eE(x)e)u$, so $\gamma_e(w^*xw)=\gamma_e(x)$. By Proposition~\ref{prop:inv} there is a $G_e$-invariant $\alpha_e\in F_{\gamma_e}$. Since $\alpha_e(e)=\gamma_e(e)=1$, $\alpha_e$ is supported by $e$, and we consider it as a normal state of $eNe$. Invariance gives $\alpha_e(xu)=\alpha_e(u^*(ux)u)=\alpha_e(ux)$ for $x\in eNe$ and $u\in\cU(eTe)$, and by linearity $\alpha_e(xt)=\alpha_e(tx)$ for $t\in eTe$.
+
+Let $(\pi,K,\eta)$ be the GNS representation of $(eNe,\alpha_e)$. For $u\in\cU(eTe)$ we have $\norm{\pi(xu)\eta}^2=\alpha_e(u^*x^*xu)=\alpha_e(x^*x)$. So $\pi(x)\eta\mapsto\pi(xu)\eta$ extends to a unitary $\rho(u)$ on $K$ with inverse $\rho(u^*)$, and $\rho(u)$ commutes with $\pi(eNe)$. Let $\tau_e=\tau(e)^{-1}\tau|_{eTe}$. As $\alpha_e|_{eTe}=\gamma_e|_{eTe}=\tau_e$, there is an isometry $V:L^2(eTe,\tau_e)\to K$ with $V\hat t=\pi(t)\eta$. It satisfies $V\rho_0(u)=\rho(u)V$ and hence also $V^*\rho(u)=\rho_0(u)V^*$, where $\rho_0(u)$ is right multiplication by $u$ on $L^2(eTe,\tau_e)$. Therefore $V^*\pi(x)V$ commutes with all $\rho_0(u)$, so it is left multiplication by an element $\Psi_e(x)$ of $eTe$. The map $\Psi_e:eNe\to eTe$ is normal and UCP. For $x\in ePe$ and $b,d\in eTe$,
+\[
+\ip{\Psi_e(x)\hat b}{\hat d}=\alpha_e(d^*xb)=\gamma_e(d^*xb)=\tau(e)^{-1}\tau(d^*E(x)b),
+\]
+so $\Psi_e(x)=E(x)$.
+
+The projections of finite trace in $T$ form an upward directed set, because $\tau(e\vee f)\le\tau(e)+\tau(f)$, and they increase to $1$, because $\tau$ is semifinite. The maps $N\ni x\mapsto\Psi_e(exe)\in T$ are completely positive contractions. Let $\Psi$ be a point-ultraweak cluster point as $e\nearrow1$. It is completely positive with $\Psi(1)=\lim e=1$, and for $x\in P$ it takes the value $\lim_eE(exe)=\lim_eeE(x)e=E(x)$.
+\end{proof}
+We do not claim that $\Psi$ is normal, and this is not needed.
+
+\begin{proposition}\label{prop:semifin}
+If $P$ is of type II, or of type III$_\lambda$ with $0\le\lambda<1$, then there is a UCP map $G:N\to P$ with $G|_P=\id$.
+\end{proposition}
+\begin{proof}
+If $P$ is of type II, apply Proposition~\ref{prop:exp} with $T=P$ and $E=\id$.
+
+Let $P$ be of type III$_\lambda$, $0\le\lambda<1$. By Input~\ref{in:connes} and Lemma~\ref{lem:atom}(a), $P=T\rtimes_\theta\Z$ with $T$ semifinite. Let $u\in P$ be the implementing unitary, $ubu^*=\theta(b)$ for $b\in T$, and let $E:P\to T$ be the canonical faithful normal conditional expectation, so that $E(bu^k)=0$ for $k\neq0$. Let $\Psi:N\to T$ be a UCP extension of $E$ (Proposition~\ref{prop:exp}). For $n\ge1$ put
+\[
+F_n(x)=\frac1n\sum_{i,j=0}^{n-1}u^i\,\Psi(u^{-i}xu^j)\,u^{-j}\qquad(x\in N).
+\]
+With the row $\mathbf u=(1,u,\dots,u^{n-1})$ this is $F_n(x)=\frac1n\mathbf u\,\Psi^{(n)}(\mathbf u^*x\mathbf u)\,\mathbf u^*$, where $\Psi^{(n)}$ is $\Psi$ applied to matrix entries. So $F_n:N\to P$ is completely positive. For $b\in T$ and $k\in\Z$ we have $u^{-i}bu^ku^j=\theta^{-i}(b)u^{k+j-i}$, so $\Psi(u^{-i}bu^{k}u^j)$ is $\theta^{-i}(b)$ if $i-j=k$ and $0$ otherwise. In the first case the summand is $u^i\theta^{-i}(b)u^{-j}=bu^{i-j}=bu^k$. Counting pairs,
+\begin{equation}\label{eq:fejer}
+F_n(bu^k)=\Bigl(1-\frac{\abs k}n\Bigr)_+bu^k .
+\end{equation}
+In particular $F_n$ is unital. On $P$ only $E$ enters, so $F_n|_P$ is normal. Let $(\wh\theta_z)_{\abs z=1}$ be the dual action on $P$, $\wh\theta_z(bu^k)=z^kbu^k$, and let $K_n(z)=\sum_{\abs k<n}(1-\abs k/n)z^k\ge0$ be the Fej\'er kernel. By \eqref{eq:fejer} the normal maps $F_n|_P$ and $x\mapsto\int K_n(z)\wh\theta_z(x)\dd z$ (normalized Haar measure) agree on the elements $bu^k$, which span an ultraweakly dense subspace of $P$, so they are equal. For $x\in P$ and $\omega\in P_*$ the function $z\mapsto\omega(\wh\theta_z(x))$ is continuous, and Fej\'er's theorem gives $\omega(F_n(x))\to\omega(x)$. Hence a point-ultraweak cluster point $G:N\to P$ of $(F_n)$ is UCP and $G|_P=\id$.
+\end{proof}
+
+\section{Type III\texorpdfstring{$_1$}{1}: the displacement estimate}\label{sec:disp}
+
+In this and the next section we keep the assumptions of Section~\ref{sec:semifinite}, including \eqref{eq:cpos}, and assume that $P$ is of type III$_1$.
+
+\begin{lemma}\label{lem:const}
+There is a constant $a>0$ with $c(\gamma)=a\norm\gamma$ for all $\gamma\in P_*^+$.
+\end{lemma}
+\begin{proof}
+The function $c$ is norm continuous (Lemma~\ref{lem:cont}) and invariant under $\cU(P)$ (Lemma~\ref{lem:cov}). By Input~\ref{in:cs} it takes the same value $a$ at all faithful normal states. These are norm dense in the set of all normal states: if $\varphi$ is a faithful normal state, which exists because $P_*$ is separable, then $(1-t)\gamma+t\varphi$ is faithful for $0<t\le1$. So $c=a$ on all normal states, and $a>0$ by \eqref{eq:cpos}. Now use $c(t\gamma)=tc(\gamma)$.
+\end{proof}
+
+\begin{lemma}\label{lem:add}
+\begin{enumerate}[label=(\alph*)]
+\item If $\gamma,\delta\in P_*^+$ have orthogonal supports, then $\zeta_{\gamma+\delta}=\zeta_\gamma+\zeta_\delta$.
+\item If $s\in P$ is an isometry and $\gamma\in P_*^+$, then $\zeta_{s\gamma s^*}=s\zeta_\gamma s^*$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Put $p=s(\gamma)$ and $q=s(\delta)$. If $\alpha\in F_\gamma$ then $\alpha(1-p)=\gamma(1-p)=0$, so $\sqrt\alpha\in pL^2(N)p$. Similarly $\sqrt\beta\in qL^2(N)q$ for $\beta\in F_\delta$. Hence $\sqrt\alpha\sqrt\beta=0=\sqrt\beta\sqrt\alpha$, so $(\sqrt\alpha+\sqrt\beta)^2=h_{\alpha+\beta}$ and $\sqrt\alpha+\sqrt\beta=\sqrt{\alpha+\beta}$ by \eqref{eq:rootrule}. For convex combinations $Y=\sum_it_i\sqrt{\alpha_i}$ and $Y'=\sum_jt'_j\sqrt{\beta_j}$ this gives $Y+Y'=\sum_{i,j}t_it'_j\sqrt{\alpha_i+\beta_j}\in K_{\gamma+\delta}$. Passing to limits, $\zeta_\gamma+\zeta_\delta\in K_{\gamma+\delta}$. Since $\zeta_\gamma\in pL^2(N)p$ and $\zeta_\delta\in qL^2(N)q$ are orthogonal, Lemma~\ref{lem:const} gives $\norm{\zeta_\gamma+\zeta_\delta}_2^2=a\norm\gamma+a\norm\delta=c(\gamma+\delta)$. By uniqueness of the minimal vector the claim follows.
+
+(b) We have $sF_\gamma s^*\subseteq F_{s\gamma s^*}$. If $\beta\in F_{s\gamma s^*}$, then $\beta(1-ss^*)=\gamma(s^*(1-ss^*)s)=0$, so $\beta$ is supported by $ss^*$, $s^*\beta s\in F_\gamma$ and $\beta=s(s^*\beta s)s^*$. So $\alpha\mapsto s\alpha s^*$ is a bijection $F_\gamma\to F_{s\gamma s^*}$. Moreover $(s\sqrt\alpha s^*)^2=sh_\alpha s^*$, so $\sqrt{s\alpha s^*}=s\sqrt\alpha s^*$. As $v\mapsto svs^*$ is a linear isometry of $L^2(N)$, it maps $K_\gamma$ onto $K_{s\gamma s^*}$ and $\zeta_\gamma$ to $\zeta_{s\gamma s^*}$.
+\end{proof}
+
+\begin{lemma}\label{lem:order}
+Let $v,w\in L^2(N)_+$.
+\begin{enumerate}[label=(\alph*)]
+\item If $v^2\le w^2$ in $L^1(N)$, then $v\le w$.
+\item If $y=y^*\in L^2(N)$ and $-v\le y\le v$, then $\norm y_2\le\norm v_2$. In particular $v\le w$ implies $\norm v_2\le\norm w_2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $d=v-w$ and let $e$ be the spectral projection of the self-adjoint operator $d$ for $(0,\infty)$. Since $\theta_s(d)=\e^{-s/2}d$, we have $\theta_s(e)=e$ for all $s$, so $e\in N$. Put $d_+=ed=de\in L^2(N)_+$. From $v^2-w^2=dv+wd$ and \ref{H2},
+\[
+0\ge\Tr\bigl(e(v^2-w^2)e\bigr)=\Tr(d_+v)+\Tr(d_+w)=\norm{d_+}_2^2+2\Tr(d_+w)\ge\norm{d_+}_2^2 ,
+\]
+because $\Tr(d_+v)=\Tr(d_+w)+\Tr(d_+d)$ and $d_+d=d_+^2$. So $d_+=0$.
+(b) By \ref{H3}, $0\le\Tr((v-y)(v+y))=\norm v_2^2-\norm y_2^2+\Tr(vy)-\Tr(yv)=\norm v_2^2-\norm y_2^2$. If $v\le w$, then $-w\le v\le w$.
+\end{proof}
+
+\begin{lemma}[symmetric transport]\label{lem:sym}
+Let $\gamma\in P_*^+$, $\alpha\in F_\gamma$, $v=\sqrt\alpha$ and $R_0=\norm\gamma^{1/2}=\norm v_2$. Let $h\in P$ with $t=\norm h\le\frac14$ and $x_\pm=1\pm h$. Put
+\[
+\eta_\pm=\sqrt{x_\pm\alpha x_\pm^*},\qquad y_\pm=x_\pm^{-1}\eta_\pm(x_\pm^*)^{-1},\qquad m=\tfrac12(y_++y_-),\qquad d=\tfrac12(y_+-y_-).
+\]
+Then $y_\pm\in L^2(N)_+$, and
+\begin{align}
+(1+t)^{-1}v\le y_\pm&\le(1-t)^{-1}v,\qquad\norm{y_\pm-v}_2\le\frac{tR_0}{1-t},\qquad\norm d_2\le\frac{tR_0}{1-t},\label{eq:ypm}\\
+0\le m&\le(1-4t^2)^{-1/2}v,\label{eq:m}\\
+\norm{\eta_\pm-v}_2&\le5tR_0 .\label{eq:etapm}
+\end{align}
+\end{lemma}
+\begin{proof}
+The elements $x_\pm\in P$ are invertible, $y_\pm$ is of the form $z\eta_\pm z^*$ and hence positive, and
+\begin{equation}\label{eq:yxxy}
+y_\pm(x_\pm^*x_\pm)y_\pm=x_\pm^{-1}\eta_\pm^2(x_\pm^*)^{-1}=v^2 .
+\end{equation}
+Since $(1-t)^2\le x_\pm^*x_\pm\le(1+t)^2$, we get $((1-t)y_\pm)^2\le v^2\le((1+t)y_\pm)^2$ and, by Lemma~\ref{lem:order}(a), $(1-t)y_\pm\le v\le(1+t)y_\pm$. So $-\frac t{1-t}v\le y_\pm-v\le\frac t{1-t}v$, and Lemma~\ref{lem:order}(b) gives \eqref{eq:ypm}.
+
+Let $H=h+h^*$ and $K=h^*h$, so that $x_\pm^*x_\pm=1\pm H+K$. Averaging the two identities \eqref{eq:yxxy} with $y_\pm=m\pm d$ gives
+\begin{align*}
+v^2&=m^2+d^2+mHd+dHm+mKm+dKd\\
+&=m^2-mH^2m+(d+Hm)^*(d+Hm)+mKm+dKd .
+\end{align*}
+The last three terms are positive and $H^2\le4t^2$, so $v^2\ge(1-4t^2)m^2$. With Lemma~\ref{lem:order}(a) this is \eqref{eq:m}.
+
+Finally $\eta_\pm=x_\pm y_\pm x_\pm^*=y_\pm\pm(hy_\pm+y_\pm h^*)+hy_\pm h^*$, and $\norm{y_\pm}_2\le R_0/(1-t)$. So
+\[
+\norm{\eta_\pm-v}_2\le\frac{t+2t+t^2}{1-t}R_0=\frac{t(3+t)}{1-t}R_0\le\frac{13}3tR_0\le5tR_0 .\qedhere
+\]
+\end{proof}
+
+\begin{proposition}[displacement]\label{prop:disp}
+Let $\gamma\in P_*^+$ and $h\in P$ with $\norm h\le\frac14$. Then
+\begin{equation}\label{eq:disp}
+\norm{\zeta_{(1+h)\gamma(1+h)^*}-\zeta_\gamma}_2\le16\,\norm h\,\norm\gamma^{1/2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $t=\norm h$, $x_\pm=1\pm h$, $\gamma_\pm=x_\pm\gamma x_\pm^*$ and $R_0=\norm\gamma^{1/2}$. Let $Y=\sum_it_i\sqrt{\alpha_i}$ be a convex combination with $\alpha_i\in F_\gamma$. Let $\eta_\pm^{(i)},m_i,d_i$ be the elements of Lemma~\ref{lem:sym} for $\alpha_i$, and put $Y_\pm=\sum_it_i\eta^{(i)}_\pm$, $M=\sum_it_im_i$, $\mathbf d=\sum_it_id_i$. By Lemma~\ref{lem:cov}(a), $Y_\pm\in K_{\gamma_\pm}$. By \eqref{eq:etapm},
+\begin{equation}\label{eq:Ypm}
+\norm{Y_\pm-Y}_2\le5tR_0 .
+\end{equation}
+From $\eta^{(i)}_\pm=x_\pm(m_i\pm d_i)x_\pm^*$ we get $\frac12(Y_++Y_-)=M+h\mathbf d+\mathbf dh^*+hMh^*$. By \eqref{eq:m} and Lemma~\ref{lem:order}(b), $\norm M_2\le(1-4t^2)^{-1/2}\norm Y_2$. By \eqref{eq:ypm}, $\norm{\mathbf d}_2\le tR_0/(1-t)$. As $\norm Y_2\le R_0$,
+\[
+\bigl\lVert\tfrac12(Y_++Y_-)\bigr\rVert_2\le\norm Y_2+\Bigl[(1+t^2)(1-4t^2)^{-1/2}-1+\frac{2t^2}{1-t}\Bigr]R_0\le\norm Y_2+8t^2R_0 .
+\]
+For the last step note that $s\mapsto(1-s)^{-1/2}-1$ is convex and vanishes at $0$, so $(1-4t^2)^{-1/2}-1\le4\bigl((3/4)^{-1/2}-1\bigr)4t^2\le2.5\,t^2$ for $4t^2\le\frac14$. The bracket is at most $t^2+2.5t^2(1+\frac1{16})+\frac83t^2<8t^2$.
+
+By the parallelogram identity, \eqref{eq:Ypm}, $\norm Y_2\le R_0$ and $t\le\frac14$,
+\begin{align}
+\tfrac12\bigl(\norm{Y_+}_2^2+\norm{Y_-}_2^2\bigr)&=\bigl\lVert\tfrac12(Y_++Y_-)\bigr\rVert_2^2+\bigl\lVert\tfrac12(Y_+-Y_-)\bigr\rVert_2^2\notag\\
+&\le\norm Y_2^2+16t^2R_0^2+64t^4R_0^2+25t^2R_0^2\le\norm Y_2^2+45t^2R_0^2 .\label{eq:para}
+\end{align}
+On the other hand, by Lemma~\ref{lem:const} and $\norm{\gamma_\pm}=\gamma(x_\pm^*x_\pm)$,
+\begin{equation}\label{eq:lower}
+\tfrac12\bigl(c(\gamma_+)+c(\gamma_-)\bigr)=a\,\gamma(1+h^*h)\ge a\norm\gamma=c(\gamma).
+\end{equation}
+For the minimal vector $\zeta$ of a closed convex set $K$ and $Y'\in K$ one has $\norm{Y'-\zeta}^2\le\norm{Y'}^2-\norm\zeta^2$. Applying this to $Y_\pm\in K_{\gamma_\pm}$ and using \eqref{eq:para} and \eqref{eq:lower} we find
+\[
+\norm{Y_+-\zeta_{\gamma_+}}_2^2+\norm{Y_--\zeta_{\gamma_-}}_2^2\le2\bigl(\norm Y_2^2-c(\gamma)\bigr)+90t^2R_0^2 .
+\]
+Now let $Y$ run through a sequence of convex combinations converging to $\zeta_\gamma$. Then $\norm Y_2^2\to c(\gamma)$ and $\limsup\norm{Y_+-\zeta_{\gamma_+}}_2\le\sqrt{90}\,tR_0$. With \eqref{eq:Ypm},
+\[
+\norm{\zeta_{\gamma_+}-\zeta_\gamma}_2\le(\sqrt{90}+5)tR_0\le16tR_0 .\qedhere
+\]
+\end{proof}
+Homogeneity of the state space enters through \eqref{eq:lower}, which bounds the \emph{average} of the two minima from below. This is what makes the quadratic error in \eqref{eq:para} sufficient for a linear estimate.
+
+\section{Type III\texorpdfstring{$_1$}{1}: the modular estimate and the retraction}\label{sec:mod}
+
+We keep the assumptions of Section~\ref{sec:disp}. Fix a faithful normal state $\varphi$ of $P$ and put $\xi=\sqrt\varphi\in L^2(P)$ and $\zeta=\zeta_\varphi\in L^2(N)$. By Lemma~\ref{lem:cov}(c),
+\begin{equation}\label{eq:domin}
+\norm{x\zeta}_2^2\le\varphi(x^*x)=\norm{x\xi}_2^2\qquad(x\in P),
+\end{equation}
+so there is a unique contraction $V:L^2(P)\to L^2(N)$ with $V(x\xi)=x\zeta$ for $x\in P$, and $V$ is left $P$-linear. We shall prove that $V$ is also right $P$-linear.
+
+\subsection{Matrices and modular conjugation}
+Let $(\alpha_t)_{t\in\R}$ be the modular automorphism group $\sigma^\varphi$ of $P$. An element $x\in P$ is \emph{entire} if $t\mapsto\alpha_t(x)$ extends to a norm entire function $z\mapsto\alpha_z(x)\in P$. The entire elements form a unital $*$-algebra, on which each $\alpha_z$ is multiplicative, by uniqueness of the extension. For entire $x$,
+\begin{equation}\label{eq:modular}
+\xi x=\alpha_{-\I/2}(x)\,\xi .
+\end{equation}
+Indeed $J$, given by $Jv=v^*$, is the modular conjugation of the cyclic and separating vector $\xi\in L^2(P)_+$, and so $\Delta^{1/2}x\xi=Jx^*\xi=\xi x$. The function $z\mapsto\Delta^{\I z}x\xi$ is continuous for $-\frac12\le\operatorname{Im}z\le0$, analytic in the interior and equal to $\alpha_z(x)\xi$ for real $z$, hence also for $z=-\I/2$.
+
+\begin{proposition}\label{prop:comm}
+Let $n\ge1$, let $g_1,\dots,g_n>0$, and let $X=[x_{ij}]\in M_n(P)$ be self-adjoint with entire entries. Put
+\[
+\Theta(X)=\Bigl[(g_i/g_j)^{1/2}\alpha_{-\I/2}(x_{ij})\Bigr]_{ij}\in M_n(P),\qquad Z=\diag(g_1^{1/2}\zeta,\dots,g_n^{1/2}\zeta).
+\]
+Then, with the norm $\norm{[w_{ij}]}_2^2=\sum_{ij}\norm{w_{ij}}_2^2$ on $M_n(L^2(N))$,
+\begin{equation}\label{eq:comm}
+\norm{XZ-ZX}_2\le16\Bigl(\sum_jg_j\Bigr)^{1/2}\norm{X-\Theta(X)}_{M_n(P)} .
+\end{equation}
+The constant $16$ does not depend on $n$.
+\end{proposition}
+\begin{proof}
+In a type III factor with separable predual all nonzero projections are equivalent, so there are isometries $s_1,\dots,s_n\in P$ with $s_i^*s_j=\delta_{ij}$ and $\sum_is_is_i^*=1$. The map $[x_{ij}]\mapsto\sum_{ij}s_ix_{ij}s_j^*$ is a $*$-isomorphism $M_n(P)\to P$, and by the same formula $M_n(L^2(P))\to L^2(P)$ and $M_n(L^2(N))\to L^2(N)$ are isometries compatible with products. We use these identifications without further mention. In particular $\Gamma:=\diag(g_1\varphi,\dots,g_n\varphi)$ stands for $\sum_jg_js_j\varphi s_j^*\in P_*^+$, for which $\norm\Gamma=\sum_jg_j$ and $\sqrt\Gamma=\diag(g_j^{1/2}\xi)$. By Lemma~\ref{lem:add} and Lemma~\ref{lem:cov}(b), $\zeta_\Gamma=Z$.
+
+From \eqref{eq:modular}, the $(i,j)$ entry of $\sqrt\Gamma X$ is $g_i^{1/2}\xi x_{ij}=g_i^{1/2}\alpha_{-\I/2}(x_{ij})\xi$, so
+\begin{equation}\label{eq:gammaX}
+\sqrt\Gamma\,X=\Theta(X)\sqrt\Gamma
+\end{equation}
+for all $X\in M_n(P)$ with entire entries. On these matrices $\Theta$ is multiplicative. For $s\in\R$ let $u_s=\exp(\I sX)\in\cU(M_n(P))$. The function $z\mapsto\exp(-\I s\,\alpha_z^{(n)}(X))$, where $\alpha_z^{(n)}$ acts entrywise, is entire and equals $\alpha_z^{(n)}(u_s^*)$ for real $z$. So $u_s^*$ has entire entries, and $\Theta(u_s^*)=\exp(-\I s\Theta(X))$. Let
+\[
+A_s=u_s\Theta(u_s^*)=\exp(\I sX)\exp(-\I s\Theta(X)).
+\]
+By \eqref{eq:gammaX}, $A_s\sqrt\Gamma=u_s\sqrt\Gamma u_s^*$. Hence the density of $A_s\Gamma A_s^*$ is $(A_s\sqrt\Gamma)(A_s\sqrt\Gamma)^*=u_sh_\Gamma u_s^*$, that is, $A_s\Gamma A_s^*=u_s\Gamma u_s^*$. By Lemma~\ref{lem:cov}(b), $\zeta_{A_s\Gamma A_s^*}=u_sZu_s^*$. As $s\to0$, $A_s-1=\I s(X-\Theta(X))+O(s^2)$ in norm. For small $s$ we have $\norm{A_s-1}\le\frac14$, and Proposition~\ref{prop:disp} gives
+\begin{equation}\label{eq:path}
+\norm{u_sZu_s^*-Z}_2\le16\,\norm{A_s-1}\Bigl(\sum_jg_j\Bigr)^{1/2} .
+\end{equation}
+Since $u_sZu_s^*-Z=\I s(XZ-ZX)+O(s^2)$ in $L^2$, division by $\abs s$ and $s\to0$ give \eqref{eq:comm}.
+\end{proof}
+Two points should be noted. We do not claim that $\gamma\mapsto\zeta_\gamma$ is differentiable; only the explicit path $s\mapsto u_sZu_s^*$ is differentiated. The $O(s^2)$ terms depend on $n$ and $X$, but the limit $s\to0$ is taken for fixed $n$ and $X$, and \eqref{eq:comm} contains no such constant.
+
+\subsection{Frequency decomposition}\label{sec:freq}
+For $f\in L^1(\R)$ and $y\in P$ let $T_f(y)=\int f(t)\alpha_t(y)\dd t$ (ultraweak integral), so that $\norm{T_f(y)}\le\norm f_1\norm y$, $T_fT_g=T_{f*g}$ and $T_f(y)^*=T_{\bar f}(y^*)$. We use
+\[
+\wh f(s)=\int f(t)\e^{\I ts}\dd t,\qquad\wh{f*g}=\wh f\,\wh g .
+\]
+Let $\mathcal S_c$ be the set of $f\in L^1(\R)$ with $\wh f\in C_c^\infty(\R)$. Such $f$ extend to entire functions
+\[
+f(t+\I u)=\frac1{2\pi}\int\wh f(s)\e^{-\I ts}\e^{us}\dd s,
+\]
+and integration by parts in $s$ gives, for all $A,k,j\ge0$, a constant with $\abs{f^{(j)}(t+\I u)}\le C(1+\abs t)^{-k}$ for $\abs u\le A$. By Taylor's formula $z\mapsto f(\,\cdot-z)$ is therefore an entire $L^1(\R)$-valued function. For real $z$ we have $\alpha_z(T_f(y))=T_{f(\,\cdot\,-z)}(y)$. The right-hand side is norm entire in $z$, so $T_f(y)$ is entire and
+\begin{equation}\label{eq:shift}
+\alpha_z(T_f(y))=\int f(t-z)\,\alpha_t(y)\dd t\qquad(z\in\C,\ f\in\mathcal S_c,\ y\in P).
+\end{equation}
+
+Fix an even function $p\in C_c^\infty(\R)$ with $p\ge0$, $\supp p\subseteq[-L,L]$ and $\sum_{k\in\Z}p(s-k)=1$ for all $s$, and let $h\in\mathcal S_c$ be the function with $\wh h=p$. Then $h$ is real on $\R$. Fix also
+\begin{equation}\label{eq:smoothx}
+x=T_f(y),\qquad y=y^*\in P,\quad f\in\mathcal S_c\text{ real},\quad\supp\wh f\subseteq[-R,R] .
+\end{equation}
+Then $x=x^*$. For $0<\delta\le1$ and $k\in\Z$ let
+\[
+x_k=\int h_{k}(t)\,\alpha_t(x)\dd t,\qquad h_{k}(t)=\delta\,h(\delta t)\,\e^{-\I k\delta t}.
+\]
+Then $\wh{h_k}(s)=p(s/\delta-k)$, so $x_k=T_{h_k*f}(y)$ and $\wh{h_k*f}(s)=p(s/\delta-k)\wh f(s)$. Therefore, with
+\begin{equation}\label{eq:defm}
+m=\lceil R/\delta+L\rceil+1,\qquad m\delta\le R+L+2,
+\end{equation}
+we have $x_k=0$ for $\abs k>m$, and
+\begin{equation}\label{eq:partition}
+\sum_{\abs k\le m}x_k=x,\qquad x_k^*=x_{-k}.
+\end{equation}
+
+\begin{lemma}\label{lem:toeplitz}
+Let $D_k=\e^{-k\delta/2}\alpha_{-\I/2}(x_k)-x_k$. There is a constant $C_1$, depending only on $h$, such that for all $n\ge1$ and $0<\delta\le1$
+\begin{equation}\label{eq:toeplitz}
+\bigl\lVert[D_{i-j}]_{0\le i,j<n}\bigr\rVert_{M_n(P)}\le C_1\delta\norm x .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:shift} with $f=h_k$ and $z=-\I/2$, $\alpha_{-\I/2}(x_k)=\int h_k(t+\tfrac\I2)\alpha_t(x)\dd t$. Since $h_k(t+\frac\I2)=\delta h(\delta t+\frac{\I\delta}2)\e^{-\I k\delta t}\e^{k\delta/2}$, the factor $\e^{-k\delta/2}$ cancels, and with $s=\delta t$
+\begin{equation}\label{eq:Dk}
+D_k=\int_\R q_\delta(s)\,\e^{-\I ks}\,\alpha_{s/\delta}(x)\dd s,\qquad q_\delta(s)=h\bigl(s+\tfrac{\I\delta}2\bigr)-h(s).
+\end{equation}
+By the decay of $h'$ in the strip $0\le\operatorname{Im}z\le\frac12$ there is $C_0$ with $\abs{q_\delta(s)}\le C_0\delta(1+s^2)^{-1}$.
+
+Let $u_0,\dots,u_{n-1},v_0,\dots,v_{n-1}\in L^2(P)$ and put $U(s)=\sum_j\e^{\I js}u_j$ and $V'(s)=\sum_j\e^{\I js}v_j$. From \eqref{eq:Dk},
+\[
+\sum_{i,j}\ip{D_{i-j}u_j}{v_i}=\int_\R q_\delta(s)\ip{\alpha_{s/\delta}(x)U(s)}{V'(s)}\dd s .
+\]
+$U$ and $V'$ are $2\pi$-periodic. Splitting $\R$ into intervals of length $2\pi$ and using the Cauchy--Schwarz inequality and Parseval's identity we obtain
+\begin{align*}
+\Bigl\lvert\sum_{i,j}\ip{D_{i-j}u_j}{v_i}\Bigr\rvert&\le\norm x\int_0^{2\pi}\sum_{l\in\Z}\abs{q_\delta(s+2\pi l)}\,\norm{U(s)}\norm{V'(s)}\dd s\\
+&\le\norm x\,C_0\delta\,\sup_s\sum_{l\in\Z}\frac1{1+(s+2\pi l)^2}\cdot2\pi\Bigl(\sum_j\norm{u_j}^2\Bigr)^{1/2}\Bigl(\sum_i\norm{v_i}^2\Bigr)^{1/2}.\qedhere
+\end{align*}
+\end{proof}
+The bound $\norm{D_k}\le C\delta$ for single $k$ would not suffice: the number of relevant $k$ is of order $1/\delta$. It is important that \eqref{eq:toeplitz} is a bound for the norm of the whole matrix, uniformly in $n$.
+
+\subsection{Right linearity and the retraction}
+
+\begin{proposition}\label{prop:right}
+$V(\eta x)=V(\eta)x$ for all $\eta\in L^2(P)$ and $x\in P$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: $V(\xi x)=\zeta x$ for $x$ as in \eqref{eq:smoothx}.} Let $0<\delta\le1$, let $x_k$, $m$ be as above, and put
+\[
+n=2m+1,\qquad g_j=\e^{-j\delta},\qquad X=[x_{i-j}]\qquad(0\le i,j\le n-1).
+\]
+By \eqref{eq:partition}, $X=X^*$, and the entries are entire. As $(g_i/g_j)^{1/2}=\e^{-(i-j)\delta/2}$, we have $\Theta(X)-X=[D_{i-j}]$. The $(i,j)$ entry of $XZ-ZX$ is
+\[
+g_j^{1/2}\bigl(x_k\zeta-\e^{-k\delta/2}\zeta x_k\bigr),\qquad k=i-j .
+\]
+So \eqref{eq:comm}, \eqref{eq:toeplitz} and $\sum_jg_j\le n$ give
+\[
+\sum_{i,j}g_j\norm{x_{i-j}\zeta-\e^{-(i-j)\delta/2}\zeta x_{i-j}}_2^2\le256\,C_1^2\,n\,\delta^2\norm x^2 .
+\]
+Every $k$ with $\abs k\le m$ occurs as $i-j$ for $n-\abs k\ge m+1\ge n/2$ pairs, and by \eqref{eq:defm} $g_j\ge\e^{-2m\delta}\ge c_0:=\e^{-2(R+L+2)}$. The factor $n$ cancels, and
+\begin{equation}\label{eq:sumk}
+\sum_{\abs k\le m}\norm{x_k\zeta-\e^{-k\delta/2}\zeta x_k}_2^2\le C_2\delta^2,\qquad C_2=512\,c_0^{-1}C_1^2\norm x^2 .
+\end{equation}
+The same estimate holds with $\zeta$ replaced by $\xi$: by \eqref{eq:gammaX}, $X\sqrt\Gamma-\sqrt\Gamma X=(X-\Theta(X))\sqrt\Gamma$, whose norm in $L^2$ is at most $C_1\delta\norm x(\sum_jg_j)^{1/2}$, and the remaining computation is the same.
+
+Let $y_\delta=\sum_{\abs k\le m}\e^{k\delta/2}x_k\in P$. By \eqref{eq:partition}, $y_\delta\zeta-\zeta x=\sum_{\abs k\le m}\e^{k\delta/2}(x_k\zeta-\e^{-k\delta/2}\zeta x_k)$. The Cauchy--Schwarz inequality and \eqref{eq:sumk} yield
+\[
+\norm{y_\delta\zeta-\zeta x}_2\le\bigl((2m+1)\e^{m\delta}\bigr)^{1/2}C_2^{1/2}\delta=O(\delta^{1/2})\qquad(\delta\to0),
+\]
+because $m\delta$ is bounded. In the same way $\norm{y_\delta\xi-\xi x}_2=O(\delta^{1/2})$. Since $V$ is bounded and $V(y_\delta\xi)=y_\delta\zeta$, letting $\delta\to0$ gives $V(\xi x)=\zeta x$. (The $y_\delta$ need not be bounded in operator norm.)
+
+\emph{Step 2: all $x$.} Let $x=x^*\in P$. Choose a real $f\in\mathcal S_c$ with $\int f=1$, let $f_\nu(t)=\nu f(\nu t)$ and $x_\nu=T_{f_\nu}(x)$. Then $x_\nu=x_\nu^*$ is as in \eqref{eq:smoothx}. By dominated convergence, $\norm{(x_\nu-x)\xi}_2\le\int\abs{f(t)}\norm{(\alpha_{t/\nu}(x)-x)\xi}_2\dd t\to0$, since $\alpha_t(x)\xi=\Delta^{\I t}x\xi$ is norm continuous in $t$. Taking adjoints, $\norm{\xi(x_\nu-x)}_2=\norm{(x_\nu-x)\xi}_2\to0$, and by \eqref{eq:domin} $\norm{\zeta(x_\nu-x)}_2=\norm{(x_\nu-x)\zeta}_2\le\norm{(x_\nu-x)\xi}_2\to0$. So $V(\xi x)=\zeta x$ follows from Step 1, first for $x=x^*$ and then, by linearity, for all $x\in P$.
+
+\emph{Step 3.} For $w,x\in P$, left linearity gives $V(w\xi x)=wV(\xi x)=w\zeta x=V(w\xi)x$. Vectors $w\xi$ are dense in $L^2(P)$.
+\end{proof}
+
+\begin{proposition}\label{prop:III1}
+If $P$ is of type III$_1$, there is a normal UCP map $G:N\to P$ with $G|_P=\id$.
+\end{proposition}
+\begin{proof}
+$V^*V$ commutes with the left and the right action of $P$ on $L^2(P)$. By \ref{H3} it is given by left multiplication with an element of the centre of $P$, so it is a scalar. Its value is $\ip{V^*V\xi}{\xi}=\norm\zeta_2^2=c(\varphi)=a>0$. So $W=a^{-1/2}V$ is an isometry $L^2(P)\to L^2(N)$ that is linear for both actions of $P$. For $y\in N$, the operator $W^*yW$ commutes with the right action of $P$, because left multiplication by $y$ on $L^2(N)$ does. By \ref{H3} it is left multiplication by a unique $G(y)\in P$. The map $G$ is normal and UCP, and for $y\in P$ we have $W^*yW=yW^*W=y$.
+\end{proof}
+
+\section{Conclusion of the proof}\label{sec:end}
+
+\begin{theorem}\label{thm:sep}
+If $C\subseteq D$ is a separating pair, then $C=D$.
+\end{theorem}
+\begin{proof}
+Let $r$ be a factor atom of $\Cdd$ and $P=r\Cdd$. By Lemma~\ref{lem:atom}(a), $P$ has separable predual. If $P$ is of type I, a map $F_r$ as in \eqref{eq:Fr} exists by Lemma~\ref{lem:atom}(c). Otherwise $P$ is of type II$_1$, II$_\infty$ or III$_\lambda$ for some $\lambda\in[0,1]$ (Input~\ref{in:connes}), and \eqref{eq:cpos} holds by Theorem~\ref{thm:pos}. Proposition~\ref{prop:semifin} (types II and III$_\lambda$, $\lambda<1$) or Proposition~\ref{prop:III1} (type III$_1$) gives a UCP retraction $N\to P$, and Lemma~\ref{lem:atom}(b) gives $F_r$. By Lemma~\ref{lem:local} there is a UCP map $F:D\to\Cdd$ fixing $C$, and by Lemma~\ref{lem:fix}, $C=D$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $a=a^*\in A$ and let $D=C^*(B,a)$, a separable unital C$^*$-algebra containing $B$ with the same unit. Let $\psi_1,\psi_2\in P(D)$ agree on $B$. The set of state extensions of $\psi_i$ to $A$ is a nonempty compact face of $S(A)$, so it contains a pure state $\wt\psi_i$ of $A$. Then $\wt\psi_1$ and $\wt\psi_2$ agree on $B$, hence they are equal and $\psi_1=\psi_2$. So $B\subseteq D$ is a separating pair, and $a\in D=B$ by Theorem~\ref{thm:sep}. As $A$ is spanned by its self-adjoint elements, $B=A$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:zero}]
+\emph{$A$ unital.} We show $1_A\in B$; then Theorem~\ref{thm:main} applies. Suppose $1_A\notin B$. Then $E=B+\C1_A$ is a unital C$^*$-algebra in which $B$ is an ideal of codimension one, and $\chi(b+\lambda1_A)=\lambda$ is a character, hence a pure state, of $E$. As in the previous proof it extends to a pure state of $A$. This pure state vanishes on $B$, so $B$ does not separate it from $0$, a contradiction.
+
+\emph{$A$ not unital.} Let $\wt A=A+\C1$ be the unitization and $\wt B=B+\C1\subseteq\wt A$, which is separable. If $\psi$ is a pure state of $\wt A$, then either $\psi|_A=0$, or $\psi|_A$ is a pure state of $A$, since $A$ is an ideal of $\wt A$. In both cases $\psi$ is determined by $\psi|_A$, because $\psi(1)=1$. If two pure states $\psi_1,\psi_2$ of $\wt A$ agree on $\wt B$, then $\psi_1|_A$ and $\psi_2|_A$ are elements of $P(A)\cup\{0\}$ that agree on $B$, so they are equal and $\psi_1=\psi_2$. By Theorem~\ref{thm:main}, $\wt B=\wt A$. If $a\in A$, write $a=b+\lambda1$ with $b\in B$ and $\lambda\in\C$. Then $\lambda1=a-b\in A$, so $\lambda=0$ and $a\in B$.
+\end{proof}
+
+\section{Use of the hypotheses, open points and status}\label{sec:audit}
+
+\subsection{Where separation is used}
+Separation enters only through Lemma~\ref{lem:pure} and Lemma~\ref{lem:return}, and these are used at three places:
+\begin{enumerate}[label=(\arabic*)]
+\item in Lemma~\ref{lem:column}, to return to a prescribed open set of extensions;
+\item at the end of the proof of Theorem~\ref{thm:pos}, where a pure state of $D$ restricting to a non-pure state of $C$ gives the contradiction;
+\item in Lemma~\ref{lem:fix}, to pass from a fixing map to equality.
+\end{enumerate}
+(It also has to be passed from $A$ to $C^*(B,a)$ in the proof of Theorem~\ref{thm:main}.) Section~\ref{sec:local}, Section~\ref{sec:minimal} and, once \eqref{eq:cpos} is known, Sections~\ref{sec:semifinite}--\ref{sec:mod} do not use it.
+
+Two standard examples show where the argument stops without separation. Let $C_0$ be the CAR algebra. For $C=C_0\otimes1\subseteq C_0\otimes M_2=D$, a fixing map $D\to C$ exists (a slice map), but Lemma~\ref{lem:return} fails, so Lemma~\ref{lem:fix} cannot be applied. For $C=C_0\otimes1\subseteq C_0\otimes C_0=D$ and $\gamma$ the trace, already the conclusion of Theorem~\ref{thm:pos} fails: with $n=2^k$ mutually orthogonal projections $p_1,\dots,p_n$ of equal trace in the second factor and $\alpha_i=\mathrm{tr}\otimes n\,\mathrm{tr}(p_i\,\cdot)$, the vectors $\sqrt{\alpha_i}$ are orthonormal and their average has norm $n^{-1/2}$, so $c(\gamma)=0$.
+
+\subsection{Where separability is used}
+\begin{enumerate}[label=(\arabic*)]
+\item Lemma~\ref{lem:return}: a representing measure carried by $P(D)$ and a countable subcover of $P(D)$.
+\item Lemma~\ref{lem:sequence}: the recursion runs through a norm dense sequence of $C$.
+\item Proof of Theorem~\ref{thm:pos}: countably many open dense sets suffice because $R_*$ is separable; and at the end, a representing measure on $P(D)$ together with a countable dense subset of $C$.
+\item Separable predual of $P$ and $R$, for Popa's theorem (Input~\ref{in:popa}), Connes' theorem (Input~\ref{in:connes}), the Connes--St{\o}rmer theorem (Input~\ref{in:cs}), the equivalence of nonzero projections in Proposition~\ref{prop:comm} and the existence of a faithful normal state.
+\end{enumerate}
+Lemma~\ref{lem:local} and the results of Section~\ref{sec:minimal} do not use separability in an essential way.
+
+\subsection{What remains open}
+For nonseparable $B$ Kennedy's preprint~\cite{kennedy}, posted on 23 December 2026, gives a counterexample of density continuum. What happens between the separable case and the continuum depends on set theory; this is the subject of the companion preprint \emph{The noncommutative Stone--Weierstrass question and the density of the subalgebra} (F.~M{\i}hc{\i}, December 2026, \url{https://github.com/firatmihci/stone-weierstrass-density}). We claim nothing about nonseparable $B$. For such $B$ Kaplansky's question is not answered by the argument above, and at least the following would be needed: a substitute for the finite return principle (Lemma~\ref{lem:return}), which is used both for Theorem~\ref{thm:pos} and for Lemma~\ref{lem:fix}; a way to satisfy uncountably many of the conditions $X(g,1/k)$ simultaneously; and a substitute for the last step of the proof of Theorem~\ref{thm:pos}, where a pure state restricting to $\dot\gamma$ is found. The case where $A/B$ is separable is treated in the preprint \cite{zhang}.
+
+\subsection{Status of the argument and of the references}
+\begin{itemize}
+\item \emph{The argument.} It was produced by GPT-6.3 Astra and audited step by step by Claude, including one audit without access to the earlier ones. For this manuscript Claude derived all steps again. The points on which the original text was brief and which are written out here are: the passage to the cyclic subspace in Lemma~\ref{lem:dense}(v); the fact that only an explicit path is differentiated in Proposition~\ref{prop:comm}; the passage of Input~\ref{in:cs} to nonfaithful states in Lemma~\ref{lem:const}; and the reductions in Corollary~\ref{cor:zero}. The proof of Lemma~\ref{lem:toeplitz} was simplified. In writing, no step was found that could not be justified, so the text contains no marked gap. This is a statement about our own reading only. Afterwards Google's Gemini read Sections~\ref{sec:pos}, \ref{sec:semifinite}, \ref{sec:disp} and~\ref{sec:end}, the part of Section~\ref{sec:mod} from the frequency decomposition on, Section~\ref{sec:prelim}, and Lemmas~\ref{lem:pure} and~\ref{lem:return}, one piece at a time with the rest assumed, and reported no gap. It gave no complete answer on Lemma~\ref{lem:fix}, Sections~\ref{sec:local} and~\ref{sec:minimal} and Proposition~\ref{prop:comm}.
+\item \emph{Numerical checks.} Finite-dimensional tests of several identities and constants were made during the project. They do not test the infinite-dimensional steps and are not part of the proof.
+\item \emph{References read for this text} (the relevant statements only): Popa \cite{popa21} in the arXiv version 3 (the item numbers of the printed article were not compared); Hiai \cite{hiai} in arXiv:2004.02383v1 (the item numbers we quote are those of this version, not of the book); Connes \cite{connes}, Th\'eor\`emes 4.4.1 and 5.3.1; Haagerup \cite{haag79}, where the facts \ref{H1}--\ref{H3} correspond to Theorem 1.3, Propositions 1.12, 1.17, 1.20 and Theorems 1.14, 1.21; the introduction of \cite{kos}; Theorem 4.17 of \cite{ah}; and \cite{zhang}.
+\item \emph{References not read for this text.} The original article of Connes and St{\o}rmer \cite{cs} (its theorem is quoted from \cite{kos,ah}); Haagerup \cite{haag75}; Arveson \cite{arveson}; Phelps \cite{phelps}; Brown and Ozawa \cite{bo}. These are quoted for well-known statements, and for the first three we give no item numbers for that reason. The historical articles quoted under ``Related work'' were not read either; their bibliographic data were compared with the Crossref database, except for \cite{ab}, which is quoted from \cite{zhang}.
+\item \emph{Proofs not checked.} The proofs of the external theorems, in particular those of Popa, Connes--St{\o}rmer, Connes and Haagerup, were not checked. We note that the proof of \cite[Theorem 5.5(1$^\circ$)]{popa21} in the type III$_0$ case is partly left as an exercise there, and that the cases III$_0$ and III$_1$ refer to earlier papers of Popa.
+\end{itemize}
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{akemann} C.~A. Akemann. The general Stone--Weierstrass problem. \emph{J. Funct. Anal.} \textbf{4} (1969), no.~2, 277--294. \href{https://doi.org/10.1016/0022-1236(69)90015-9}{doi:10.1016/0022-1236(69)90015-9}.
+\bibitem{ab} J.~Anderson and J.~W. Bunce. Stone--Weierstrass theorems for separable C$^*$-algebras. \emph{J. Operator Theory} \textbf{6} (1981), no.~2, 363--374.
+\bibitem{ah} H.~Ando and U.~Haagerup. Ultraproducts of von Neumann algebras. \emph{J. Funct. Anal.} \textbf{266} (2014), no.~12, 6842--6913. \href{https://doi.org/10.1016/j.jfa.2014.03.013}{doi:10.1016/j.jfa.2014.03.013}, \href{https://arxiv.org/abs/1212.5457}{arXiv:1212.5457} (item numbers from the arXiv version).
+\bibitem{arveson} W.~B. Arveson. Subalgebras of C$^*$-algebras. \emph{Acta Math.} \textbf{123} (1969), 141--224. \href{https://doi.org/10.1007/BF02392388}{doi:10.1007/BF02392388}.
+\bibitem{bo} N.~P. Brown and N.~Ozawa. \emph{C$^*$-Algebras and Finite-Dimensional Approximations}. Graduate Studies in Mathematics 88, Amer. Math. Soc., 2008. \href{https://doi.org/10.1090/gsm/088}{doi:10.1090/gsm/088}.
+\bibitem{bunce} J.~W. Bunce. Approximating maps and a Stone--Weierstrass theorem for C$^*$-algebras. \emph{Proc. Amer. Math. Soc.} \textbf{79} (1980), no.~4, 559--563. \href{https://doi.org/10.1090/S0002-9939-1980-0572301-5}{doi:10.1090/S0002-9939-1980-0572301-5}.
+\bibitem{connes} A.~Connes. Une classification des facteurs de type III. \emph{Ann. Sci. \'Ecole Norm. Sup. (4)} \textbf{6} (1973), no.~2, 133--252. \href{https://doi.org/10.24033/asens.1247}{doi:10.24033/asens.1247}.
+\bibitem{cs} A.~Connes and E.~St{\o}rmer. Homogeneity of the state space of factors of type III$_1$. \emph{J. Funct. Anal.} \textbf{28} (1978), no.~2, 187--196. \href{https://doi.org/10.1016/0022-1236(78)90085-X}{doi:10.1016/0022-1236(78)90085-X}.
+\bibitem{glimm} J.~Glimm. A Stone--Weierstrass theorem for C$^*$-algebras. \emph{Ann. of Math. (2)} \textbf{72} (1960), no.~2, 216--244. \href{https://doi.org/10.2307/1970133}{doi:10.2307/1970133}.
+\bibitem{haag75} U.~Haagerup. The standard form of von Neumann algebras. \emph{Math. Scand.} \textbf{37} (1975), 271--283. \href{https://doi.org/10.7146/math.scand.a-11606}{doi:10.7146/math.scand.a-11606}.
+\bibitem{haag79} U.~Haagerup. $L^p$-spaces associated with an arbitrary von Neumann algebra. In: \emph{Alg\`ebres d'op\'erateurs et leurs applications en physique math\'ematique}, Colloques Internationaux du CNRS 274, 1979, 175--184.
+\bibitem{hiai} F.~Hiai. \emph{Lectures on Selected Topics in von Neumann Algebras}. EMS Series of Lectures in Mathematics, EMS Press, 2021. \href{https://doi.org/10.4171/ELM/32}{doi:10.4171/ELM/32}. Item numbers are quoted from \href{https://arxiv.org/abs/2004.02383v1}{arXiv:2004.02383v1}.
+\bibitem{hm} C.~Houdayer and A.~Marrakchi. The classification of flows on II$_1$ factors and Connes' bicentralizer problem. Preprint, 2026. \href{https://arxiv.org/abs/2609.11462}{arXiv:2609.11462}.
+\bibitem{kap} I.~Kaplansky. The structure of certain operator algebras. \emph{Trans. Amer. Math. Soc.} \textbf{70} (1951), no.~2, 219--255. \href{https://doi.org/10.1090/S0002-9947-1951-0042066-0}{doi:10.1090/S0002-9947-1951-0042066-0}.
+\bibitem{kennedy} M.~Kennedy. The Stone--Weierstrass problem for non-separable C$^*$-algebras. Preprint, hexagon:2612.06411v1, 23 December 2026 (unrefereed). \url{https://hexagonmath.org/abs/2612.06411}.
+\bibitem{kos} Y.~Kawahigashi, Y.~Ogata and E.~St{\o}rmer. Normal states of type III factors. \emph{Pacific J. Math.} \textbf{267} (2014), no.~1, 131--139. \href{https://doi.org/10.2140/pjm.2014.267.131}{doi:10.2140/pjm.2014.267.131}.
+\bibitem{longo} R.~Longo. Solution of the factorial Stone--Weierstrass conjecture. An application of the theory of standard split W$^*$-inclusions. \emph{Invent. Math.} \textbf{76} (1984), no.~1, 145--155. \href{https://doi.org/10.1007/BF01388497}{doi:10.1007/BF01388497}.
+\bibitem{phelps} R.~R. Phelps. \emph{Lectures on Choquet's Theorem}. Second edition, Lecture Notes in Mathematics 1757, Springer, 2001. \href{https://doi.org/10.1007/b76887}{doi:10.1007/b76887}.
+\bibitem{popa84} S.~Popa. Semiregular maximal abelian $*$-subalgebras and the solution to the factor state Stone--Weierstrass problem. \emph{Invent. Math.} \textbf{76} (1984), no.~1, 157--161. \href{https://doi.org/10.1007/BF01388498}{doi:10.1007/BF01388498}.
+\bibitem{popa21} S.~Popa. On ergodic embeddings of factors. \emph{Comm. Math. Phys.} \textbf{384} (2021), no.~2, 971--996. \href{https://doi.org/10.1007/s00220-020-03865-3}{doi:10.1007/s00220-020-03865-3}. Item numbers are quoted from \href{https://arxiv.org/abs/1910.06923v3}{arXiv:1910.06923v3}.
+\bibitem{sakai} S.~Sakai. On the Stone--Weierstrass theorem of C$^*$-algebras. \emph{T\^ohoku Math. J. (2)} \textbf{22} (1970), no.~2, 191--199. \href{https://doi.org/10.2748/tmj/1178242812}{doi:10.2748/tmj/1178242812}.
+\bibitem{takI} M.~Takesaki. \emph{Theory of Operator Algebras I}. Springer, New York, 1979. \href{https://doi.org/10.1007/978-1-4612-6188-9}{doi:10.1007/978-1-4612-6188-9}.
+\bibitem{takII} M.~Takesaki. \emph{Theory of Operator Algebras II}. Encyclopaedia of Mathematical Sciences 125, Springer, Berlin, 2003. \href{https://doi.org/10.1007/978-3-662-10451-4}{doi:10.1007/978-3-662-10451-4}.
+\bibitem{zhang} T.~Zhang. On the Stone--Weierstrass problem. Preprint, hexagon:2611.01252v1, 28 November 2026 (unrefereed). \url{https://hexagonmath.org/2611.01252v1}.
+\end{thebibliography}
+\end{document}
