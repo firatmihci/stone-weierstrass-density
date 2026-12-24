@@ -21,7 +21,7 @@ The companion paper in [separable/](separable/) gives another route to the case 
 
 ## Status
 
-These are preprints for review. They have not been refereed and **no human expert has checked them**. Several independent AI audits found no fatal error; that is not a verification. Only Theorem A has a formal proof. No claim of priority is made: the literature search was limited (MathSciNet, zbMATH and Google Scholar were not searched). Corrections are very welcome; please open an issue.
+These are preprints for review. They have not been refereed and **no human expert has checked them**. Several AI audits found no fatal error; they do not replace a check by a human expert. Only Theorem A has a formal proof. No claim of priority is made: the literature search was limited (MathSciNet, zbMATH and Google Scholar were not searched). Corrections are very welcome; please open an issue.
 
 ## Checking the Lean proof
 
@@ -35,6 +35,6 @@ The build prints the axioms used by each main theorem (only `propext`, `Classica
 
 ## Contributions
 
-Fırat Mıhcı directed the project and takes responsibility for the text. The mathematical arguments were developed by OpenAI's GPT-6.3 Astra; Anthropic's Claude audited them, contributed parts of Sections 2, 11 and 12, wrote the Lean proof and the manuscripts.
+Fırat Mıhcı selected the problem, set the direction of the work and its mathematical architecture, and directed the verification, which was carried out by AI audits and, for Theorem A, by a formal proof in Lean 4. The author takes responsibility for the text. The mathematical arguments were developed by OpenAI's GPT-6.3 Astra; Anthropic's Claude audited them, contributed parts of Sections 2, 11 and 12, and wrote the Lean proof and the manuscripts.
 
 Text and PDF: CC BY 4.0.

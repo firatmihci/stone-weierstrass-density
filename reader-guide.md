@@ -1,6 +1,6 @@
 # Reader guide for the expert
 
-**File:** `Mihci-Stone-Weierstrass-Density.pdf` (51 pages). **Status:** preprint, not refereed, produced by AI systems (developed by GPT-6.3 Astra, audited and written by Claude). No human expert has checked it. Theorem A is also proved formally in Lean 4 (Section 13); Theorems B and C are not. No claim of priority.
+**File:** `Mihci-Stone-Weierstrass-Density.pdf` (51 pages). **Status:** preprint, not refereed. Fırat Mıhcı selected the problem, set the direction of the work and its mathematical architecture, and directed the verification. The arguments were developed by GPT-6.3 Astra and audited by Claude, which also contributed parts of Sections 2, 11 and 12 and wrote the Lean proof and the manuscript. No human expert has checked it. Theorem A is also proved formally in Lean 4 (Section 13); Theorems B and C are not. No claim of priority.
 
 **Claim.** 1\_A ∈ B ⊆ A are C\*-algebras and B separates P(A). A has any density.
 
